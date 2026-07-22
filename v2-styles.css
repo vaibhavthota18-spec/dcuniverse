@@ -1,0 +1,1382 @@
+﻿/* VERSION 2.0 PREMIUM INTERACTIVE STYLES */
+
+:root {
+  --v2-gold: #f5c95a;
+  --v2-blue: #4296f5;
+  --v2-red: #c92c3b;
+  --v2-glass-border: rgba(255, 255, 255, 0.12);
+  --v2-glass-bg: rgba(255, 255, 255, 0.04);
+  --v2-glass-bg-hover: rgba(255, 255, 255, 0.08);
+}
+
+.v2-content {
+  margin-top: 100px;
+  position: relative;
+  z-index: 10;
+  padding: 0 clamp(16px, 5vw, 76px);
+}
+
+.v2-block {
+  margin-bottom: 120px;
+}
+
+.v2-section-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(26px, 3.5vw, 44px);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fff;
+  margin-bottom: 42px;
+  position: relative;
+  display: inline-block;
+}
+
+.v2-section-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 60px;
+  height: 2px;
+  background: var(--accent, var(--v2-gold));
+}
+
+/* ----------------------------------------------------
+   1. Interactive Timeline (Horizontal Snapping)
+   ---------------------------------------------------- */
+.v2-timeline-container {
+  position: relative;
+  overflow-x: auto;
+  padding: 40px 10px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* Firefox */
+}
+
+.v2-timeline-container::-webkit-scrollbar {
+  display: none; /* Safari/Chrome */
+}
+
+.v2-timeline-track {
+  display: flex;
+  gap: 34px;
+  position: relative;
+}
+
+/* Central connecting line */
+.v2-timeline-track::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 40px;
+  right: 40px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  z-index: 1;
+}
+
+.v2-timeline-node {
+  flex: 0 0 320px;
+  scroll-snap-align: start;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.node-bullet {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #000;
+  border: 3px solid rgba(255, 255, 255, 0.38);
+  margin-left: 24px;
+  margin-bottom: 24px;
+  transition: border-color 0.4s, background-color 0.4s;
+}
+
+.v2-timeline-node:hover .node-bullet,
+.v2-timeline-node.is-active .node-bullet {
+  background: var(--accent, var(--v2-gold));
+  border-color: #fff;
+  box-shadow: 0 0 14px var(--accent, var(--v2-gold));
+}
+
+.node-year {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-left: 24px;
+  margin-bottom: 12px;
+  transition: color 0.4s;
+}
+
+.v2-timeline-node:hover .node-year,
+.v2-timeline-node.is-active .node-year {
+  color: #fff;
+}
+
+.node-card {
+  border: 1px solid var(--v2-glass-border);
+  border-radius: 8px;
+  background: var(--v2-glass-bg);
+  backdrop-filter: blur(16px);
+  padding: 24px;
+  transition: border-color 0.5s, transform 0.5s, background-color 0.5s;
+  transform-origin: top center;
+  will-change: transform;
+}
+
+.v2-timeline-node:hover .node-card,
+.v2-timeline-node.is-active .node-card {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: var(--v2-glass-bg-hover);
+  transform: translateY(-6px);
+}
+
+.node-card h4 {
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.node-type {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--accent, var(--v2-gold));
+  letter-spacing: 0.14em;
+  margin-bottom: 14px;
+}
+
+.node-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 18px;
+}
+
+.node-meta {
+  display: block;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.48);
+  margin-top: 4px;
+}
+
+.v2-btn-accent,
+.v2-btn-outline {
+  margin-top: 18px;
+  border: 0;
+  border-radius: 4px;
+  padding: 10px 18px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: background 0.4s, color 0.4s, border-color 0.4s;
+}
+
+.v2-btn-accent {
+  background: var(--accent, var(--v2-gold));
+  color: #000;
+  font-weight: 700;
+}
+
+.v2-btn-accent:hover {
+  background: #fff;
+}
+
+.v2-btn-outline {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.v2-btn-outline:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ----------------------------------------------------
+   2. Suit Vault (Spotlights & Tilt)
+   ---------------------------------------------------- */
+.v2-suits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: clamp(16px, 2.2vw, 30px);
+}
+
+.v2-suit-card {
+  position: relative;
+  border: 1px solid var(--v2-glass-border);
+  border-radius: 8px;
+  background: var(--v2-glass-bg);
+  backdrop-filter: blur(14px);
+  padding: 38px 24px 28px;
+  overflow: hidden;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.suit-spotlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.14), transparent 60%);
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+
+.hero-page--superman .suit-spotlight {
+  background: radial-gradient(circle at 50% 0%, rgba(66, 150, 245, 0.18), transparent 60%);
+}
+
+.v2-suit-card:hover .suit-spotlight {
+  background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.28), transparent 70%);
+}
+
+.hero-page--superman .v2-suit-card:hover .suit-spotlight {
+  background: radial-gradient(circle at 50% 0%, rgba(66, 150, 245, 0.35), transparent 70%);
+}
+
+.suit-glow-shield {
+  position: absolute;
+  top: 15%;
+  right: 15%;
+  width: 90px;
+  height: 90px;
+  opacity: 0.1;
+  background: radial-gradient(circle, #f5c95a, transparent 70%);
+  pointer-events: none;
+  transition: transform 0.6s, opacity 0.6s;
+}
+
+.suit-glow-shield.val--superman {
+  background: radial-gradient(circle, #c92c3b, transparent 70%);
+}
+
+.v2-suit-card:hover .suit-glow-shield {
+  opacity: 0.22;
+  transform: scale(1.15);
+}
+
+.v2-suit-card h4 {
+  font-size: 20px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.v2-suit-card p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.68);
+  margin-bottom: 24px;
+}
+
+/* ----------------------------------------------------
+   3. Rogues Gallery (Villains list)
+   ---------------------------------------------------- */
+.v2-rogues-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 22px;
+}
+
+.v2-rogue-card {
+  position: relative;
+  border: 1px solid var(--v2-glass-border);
+  border-radius: 8px;
+  background: var(--v2-glass-bg);
+  backdrop-filter: blur(14px);
+  padding: 34px 28px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.rogue-bg-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.02;
+  transition: opacity 0.5s;
+}
+
+.v2-rogue-card:hover .rogue-bg-tint {
+  opacity: 0.08;
+}
+
+.bg--joker { background: radial-gradient(circle at 100% 0%, #3bbd22, transparent 65%); }
+.bg--bane { background: radial-gradient(circle at 100% 0%, #ff8b3d, transparent 65%); }
+.bg--riddler { background: radial-gradient(circle at 100% 0%, #20e3a6, transparent 65%); }
+.bg--penguin { background: radial-gradient(circle at 100% 0%, #fff, transparent 65%); }
+.bg--scarecrow { background: radial-gradient(circle at 100% 0%, #875c2e, transparent 65%); }
+.bg--deathstroke { background: radial-gradient(circle at 100% 0%, #ff523d, transparent 65%); }
+
+.bg--luthor { background: radial-gradient(circle at 100% 0%, #c13dff, transparent 65%); }
+.bg--zod { background: radial-gradient(circle at 100% 0%, #ff3d3d, transparent 65%); }
+.bg--brainiac { background: radial-gradient(circle at 100% 0%, #3dffaf, transparent 65%); }
+.bg--darkseid { background: radial-gradient(circle at 100% 0%, #3d7cff, transparent 65%); }
+.bg--doomsday { background: radial-gradient(circle at 100% 0%, #8c8c8c, transparent 65%); }
+.bg--parasite { background: radial-gradient(circle at 100% 0%, #bf13ab, transparent 65%); }
+
+.v2-rogue-card h4 {
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  position: relative;
+  z-index: 2;
+}
+
+.rogue-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--accent, var(--v2-gold));
+  letter-spacing: 0.16em;
+  margin-top: 4px;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 2;
+}
+
+.rogue-bio {
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.rogue-details {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  z-index: 2;
+}
+
+.rogue-details span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.rogue-details span strong {
+  color: #fff;
+}
+
+/* ----------------------------------------------------
+   4. Interactive Maps
+   ---------------------------------------------------- */
+.v2-map-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  border: 1px solid var(--v2-glass-border);
+  border-radius: 8px;
+  background: var(--v2-glass-bg);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+  min-height: 480px;
+}
+
+@media (max-width: 860px) {
+  .v2-map-container { grid-template-columns: 1fr; }
+}
+
+.v2-map-canvas {
+  position: relative;
+  background: rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.v2-map-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 450px;
+}
+
+.map-pin {
+  cursor: pointer;
+}
+
+.pin-dot {
+  transition: r 0.4s, fill 0.4s;
+}
+
+.map-pin:hover .pin-dot {
+  r: 9px;
+  fill: #fff;
+}
+
+.radar-ping {
+  transform-origin: center;
+  animation: radarPulse 1.8s infinite linear;
+}
+
+@keyframes radarPulse {
+  0% { transform: scale(0.1); opacity: 1; }
+  100% { transform: scale(1.1); opacity: 0; }
+}
+
+.v2-map-sidebar {
+  border-left: 1px solid var(--v2-glass-border);
+  padding: 34px 28px;
+  background: rgba(8, 8, 10, 0.42);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 860px) {
+  .v2-map-sidebar { border-left: 0; border-top: 1px solid var(--v2-glass-border); }
+}
+
+.v2-map-sidebar h4 {
+  font-size: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.sidebar-tip {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.sidebar-details {
+  margin-top: 24px;
+}
+
+.sidebar-details h5 {
+  font-size: 18px;
+  text-transform: uppercase;
+  color: var(--accent, var(--v2-gold));
+  margin-bottom: 12px;
+}
+
+.sidebar-details p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.sidebar-details .map-coordinate {
+  display: block;
+  font-family: monospace;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.38);
+  margin-top: 18px;
+}
+
+/* ----------------------------------------------------
+   5. Movie Posters (3D Lift)
+   ---------------------------------------------------- */
+.v2-movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: clamp(16px, 2.2vw, 30px);
+}
+
+.v2-movie-card {
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.poster-3d-wrap {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  border: 1px solid var(--v2-glass-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--v2-glass-bg);
+  transition: transform 0.55s var(--ease), border-color 0.55s;
+  will-change: transform;
+}
+
+.v2-movie-card:hover .poster-3d-wrap {
+  transform: translateY(-10px) rotateX(10deg);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.poster-reflection {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, transparent 45%);
+  pointer-events: none;
+  transition: transform 0.55s;
+  transform: translateX(-100%);
+}
+
+.v2-movie-card:hover .poster-reflection {
+  transform: translateX(100%);
+}
+
+.poster-backing {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.68) saturate(0.85);
+  transition: filter 0.55s;
+}
+
+.v2-movie-card:hover .poster-backing {
+  filter: brightness(0.9) saturate(1.05);
+}
+
+/* Fallback programmatic poster backings (if images are empty) */
+.movie-batman-89 { background-color: #0d0c0c; background-image: url('batman_movie_poster.png'); }
+.movie-batman-begins { background-color: #0c0808; background-image: url('batman_movie_poster.png'); }
+.movie-batman-tdk { background-color: #0a0b0d; background-image: url('batman_movie_poster.png'); }
+.movie-batman-2022 { background-color: #0c0a0a; background-image: url('batman_movie_poster.png'); }
+
+.movie-superman-78 { background-color: #07153a; background-image: url('superman_movie_poster.png'); }
+.movie-superman-mos { background-color: #0a0c10; background-image: url('superman_movie_poster.png'); }
+.movie-superman-bvs { background-color: #0d0e12; background-image: url('superman_movie_poster.png'); }
+.movie-superman-jl { background-color: #090a0d; background-image: url('superman_movie_poster.png'); }
+
+.poster-meta {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2;
+}
+
+.poster-meta h4 {
+  font-size: 18px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  color: #fff;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.9);
+}
+
+.poster-meta p {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ----------------------------------------------------
+   6. Comic Shelf (Scroll animation)
+   ---------------------------------------------------- */
+.v2-comics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: clamp(16px, 2.2vw, 30px);
+}
+
+.v2-comic-card {
+  perspective: 1000px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.comic-cover {
+  position: relative;
+  aspect-ratio: 2 / 3.1;
+  border: 1px solid var(--v2-glass-border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease);
+  will-change: transform;
+  box-shadow: 0 14px 44px rgba(0,0,0,0.5);
+}
+
+.v2-comic-card:hover .comic-cover {
+  transform: rotateY(-18deg) translateZ(8px);
+}
+
+.comic-spine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 8px;
+  background: rgba(0, 0, 0, 0.45);
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.28);
+  z-index: 2;
+}
+
+/* Programmatic Covers fallback */
+.cover-year-one { background-color: #d1ba92; background-image: url('batman_comic_cover.png'); background-size: cover; background-position: center; }
+.cover-killing-joke { background-color: #3b2247; background-image: url('batman_comic_cover.png'); background-size: cover; background-position: center; }
+.cover-long-halloween { background-color: #0b0f1a; background-image: url('batman_comic_cover.png'); background-size: cover; background-position: center; }
+.cover-court-owls { background-color: #12141a; background-image: url('batman_comic_cover.png'); background-size: cover; background-position: center; }
+
+.cover-action-1 { background-color: #7c242c; background-image: url('superman_comic_cover.png'); background-size: cover; background-position: center; }
+.cover-allstar { background-color: #08295b; background-image: url('superman_comic_cover.png'); background-size: cover; background-position: center; }
+.cover-kingdom-come { background-color: #2b0b0f; background-image: url('superman_comic_cover.png'); background-size: cover; background-position: center; }
+.cover-birthright { background-color: #07234c; background-image: url('superman_comic_cover.png'); background-size: cover; background-position: center; }
+
+.v2-comic-card h4 {
+  font-size: 16px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.v2-comic-card p {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.v2-btn-text {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--accent, var(--v2-gold));
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  padding: 4px 0;
+  margin-top: 14px;
+  cursor: pointer;
+  transition: color 0.4s, border-color 0.4s;
+}
+
+.v2-btn-text:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+/* ----------------------------------------------------
+   7. Character Stats (Radial SVG Gauges)
+   ---------------------------------------------------- */
+.v2-stats-flex {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: clamp(16px, 2.2vw, 30px);
+}
+
+.v2-stat-gauge {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  display: grid;
+  place-items: center;
+}
+
+.gauge-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg); /* Start at top */
+}
+
+.gauge-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 5;
+}
+
+.gauge-fill {
+  fill: none;
+  stroke: var(--accent, var(--v2-gold));
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.4s var(--ease);
+}
+
+.gauge-fill.val--batman { stroke: var(--v2-gold); }
+.gauge-fill.val--superman { stroke: var(--v2-blue); }
+
+.gauge-label {
+  text-align: center;
+  z-index: 2;
+}
+
+.gauge-num {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  display: block;
+}
+
+.gauge-label p {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+
+/* ----------------------------------------------------
+   8. Recommended Watch Order Cards
+   ---------------------------------------------------- */
+.v2-watch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+.v2-watch-card {
+  border: 1px solid var(--v2-glass-border);
+  border-radius: 8px;
+  background: var(--v2-glass-bg);
+  backdrop-filter: blur(14px);
+  padding: 34px 28px;
+}
+
+.v2-watch-card h4 {
+  font-size: 20px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 14px;
+}
+
+.watch-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.watch-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.watch-list li span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent, var(--v2-gold));
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+/* ----------------------------------------------------
+   10. Modals
+   ---------------------------------------------------- */
+.v2-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.45s var(--ease), visibility 0.45s;
+}
+
+.v2-modal.is-active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.v2-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(14px);
+}
+
+.v2-modal-container {
+  position: relative;
+  z-index: 2;
+  width: min(90%, 650px);
+  border: 1px solid var(--v2-glass-border);
+  border-radius: 8px;
+  background: rgba(8, 8, 10, 0.85);
+  backdrop-filter: blur(28px);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.88);
+  padding: 42px;
+  overflow: hidden;
+  transform: scale(0.95) translateY(18px);
+  transition: transform 0.45s var(--ease);
+}
+
+.v2-modal.is-active .v2-modal-container {
+  transform: scale(1) translateY(0);
+}
+
+.v2-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: transparent;
+  border: 0;
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 34px;
+  cursor: pointer;
+  transition: color 0.4s;
+}
+
+.v2-modal-close:hover {
+  color: #fff;
+}
+
+.v2-modal-body h4 {
+  font-family: Georgia, serif;
+  font-size: 28px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.v2-modal-body .modal-sub {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--accent, var(--v2-gold));
+  letter-spacing: 0.16em;
+  margin-bottom: 24px;
+}
+
+.v2-modal-body p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 24px;
+}
+
+.v2-modal-body .modal-spec {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 18px;
+}
+
+.v2-modal-body .modal-spec span {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.v2-modal-body .modal-spec span strong {
+  color: #fff;
+}
+
+/* ----------------------------------------------------
+   11. Audio Floating Toggle
+   ---------------------------------------------------- */
+.v2-audio-toggle {
+  position: fixed;
+  bottom: clamp(14px, 3vh, 44px);
+  right: clamp(14px, 3vh, 44px);
+  z-index: 50;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.4s var(--ease), border-color 0.4s, background-color 0.4s;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.v2-audio-toggle:hover {
+  transform: scale(1.08);
+  border-color: rgba(255, 255, 255, 0.38);
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.v2-audio-icon {
+  width: 22px;
+  height: 22px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: opacity 0.3s;
+}
+
+/* Synthesizing icons via CSS svg filters */
+.speaker-muted {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" /></svg>');
+}
+
+.speaker-active {
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" /></svg>');
+}
+
+/* ----------------------------------------------------
+   12. HUD Easter Egg Interfaces
+   ---------------------------------------------------- */
+.v2-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #020402;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease), visibility 0.6s;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  font-family: monospace;
+}
+
+.v2-hud::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+  background-size: 100% 4px;
+  z-index: 105;
+  pointer-events: none;
+}
+
+.v2-hud.is-active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.v2-hud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--hud-color, #33ff33);
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+  color: var(--hud-color, #33ff33);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.v2-hud-close {
+  background: transparent;
+  border: 1px solid var(--hud-color, #33ff33);
+  color: var(--hud-color, #33ff33);
+  padding: 8px 16px;
+  cursor: pointer;
+  font-family: monospace;
+  font-size: 12px;
+  transition: background 0.4s, color 0.4s;
+}
+
+.v2-hud-close:hover {
+  background: var(--hud-color, #33ff33);
+  color: #000;
+}
+
+.v2-hud-terminal {
+  flex: 1;
+  background: #000;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 4px;
+  padding: 24px;
+  color: var(--hud-color, #33ff33);
+  overflow-y: auto;
+  line-height: 1.6;
+  font-size: 13px;
+  scrollbar-width: thin;
+}
+
+/* Batman HUD color overrides */
+.v2-hud--batcomputer {
+  --hud-color: #33ff33; /* Classic green screen */
+}
+
+/* Superman HUD color overrides */
+.v2-hud--kryptonian {
+  --hud-color: #4296f5; /* Crytal blue console */
+}
+
+.v2-hud--kryptonian .v2-hud-terminal {
+  text-shadow: 0 0 10px rgba(66, 150, 245, 0.85);
+}
+
+.terminal-line {
+  margin-bottom: 8px;
+  white-space: pre-wrap;
+}
+
+.terminal-alert {
+  color: #ff3333 !important;
+  font-weight: 700;
+}
+
+/* Light dimming class triggered by Bat Signal */
+body.lights-dimmed::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.48);
+  z-index: 30; /* Below nav and modals, above normal screens */
+  pointer-events: none;
+  animation: fadeIn 0.8s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* ----------------------------------------------------
+   10. The Flash (Speed Force Theme) Styles
+   ---------------------------------------------------- */
+
+:root {
+  --v2-flash-red: #c8152b;
+  --v2-flash-gold: #f3b01c;
+  --v2-flash-blue: #0ea5e9;
+}
+
+.hero-page--flash {
+  --accent: var(--v2-flash-gold);
+  background: linear-gradient(180deg, rgba(26, 3, 4, 0.15), rgba(26, 3, 4, 0.85) 60%, #000);
+}
+
+.hero-page--flash .suit-spotlight {
+  background: radial-gradient(circle at 50% 0%, rgba(243, 176, 28, 0.18), transparent 60%);
+}
+
+.hero-page--flash .v2-suit-card:hover .suit-spotlight {
+  background: radial-gradient(circle at 50% 0%, rgba(243, 176, 28, 0.35), transparent 70%);
+}
+
+.gauge-fill.val--flash {
+  stroke: var(--v2-flash-gold);
+  filter: drop-shadow(0 0 6px var(--v2-flash-gold));
+}
+
+/* Timeline, button, and bullet overrides */
+.hero-page--flash .v2-timeline-node:hover .node-bullet,
+.hero-page--flash .v2-timeline-node.is-active .node-bullet {
+  background: var(--v2-flash-gold);
+  box-shadow: 0 0 14px var(--v2-flash-gold);
+}
+
+.hero-page--flash .node-type {
+  color: var(--v2-flash-gold);
+}
+
+.hero-page--flash .v2-btn-accent {
+  background: var(--v2-flash-gold);
+}
+
+/* Rogue backgrounds for Flash Villains */
+.bg--reverse-flash { background: radial-gradient(circle at 100% 0%, #f3b01c, transparent 65%); }
+.bg--zoom { background: radial-gradient(circle at 100% 0%, #0d4b8f, transparent 65%); }
+.bg--savitar { background: radial-gradient(circle at 100% 0%, #a1a1a1, transparent 65%); }
+.bg--godspeed { background: radial-gradient(circle at 100% 0%, #ffffff, transparent 65%); }
+.bg--captain-cold { background: radial-gradient(circle at 100% 0%, #00d4ff, transparent 65%); }
+.bg--mirror-master { background: radial-gradient(circle at 100% 0%, #ff00ea, transparent 65%); }
+.bg--gorilla-grodd { background: radial-gradient(circle at 100% 0%, #4f473e, transparent 65%); }
+.bg--weather-wizard { background: radial-gradient(circle at 100% 0%, #9e90c8, transparent 65%); }
+
+/* Map pins & SVGs for Central City */
+.pin--red .pin-dot {
+  fill: var(--v2-flash-gold);
+}
+
+.pin--red .radar-ping {
+  fill: url(#radar-glow-red);
+}
+
+.v2-map-svg path[stroke*="243"] {
+  transition: stroke 0.4s;
+}
+
+.v2-map-svg:hover path[stroke*="243"] {
+  stroke: rgba(243, 176, 28, 0.28);
+}
+
+/* Movie & Comic cover placeholders */
+.movie-flash-2023 { background-color: #0f0506; background-image: url('flash_movie_poster.png'); background-size: cover; background-position: center; }
+.movie-flash-jl { background-color: #0b050f; background-image: url('flash_movie_poster.png'); background-size: cover; background-position: center; }
+
+.cover-flashpoint { background-color: #7a151b; background-image: url('flash_comic_cover.png'); background-size: cover; background-position: center; }
+.cover-returnallen { background-color: #8c1e08; background-image: url('flash_comic_cover.png'); background-size: cover; background-position: center; }
+.cover-rebirth { background-color: #9e0e18; background-image: url('flash_comic_cover.png'); background-size: cover; background-position: center; }
+.cover-bornrun { background-color: #5a0910; background-image: url('flash_comic_cover.png'); background-size: cover; background-position: center; }
+.cover-blitz { background-color: #b3101c; background-image: url('flash_comic_cover.png'); background-size: cover; background-position: center; }
+.cover-roguewar { background-color: #6e0811; background-image: url('flash_comic_cover.png'); background-size: cover; background-position: center; }
+
+/* Speed Force HUD overlays */
+.v2-hud--speedforce {
+  --hud-color: var(--v2-flash-gold);
+}
+
+.v2-hud--speedforce .v2-hud-terminal {
+  text-shadow: 0 0 10px rgba(243, 176, 28, 0.85);
+  border-color: rgba(243, 176, 28, 0.2);
+}
+
+/* Flash home card active animation */
+.hero-card--flash .hero-card__cape {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(243, 176, 28, 0.15), transparent 60%),
+    linear-gradient(180deg, rgba(255,255,255,.05), rgba(200, 21, 43, 0.45) 45%, rgba(0,0,0,0.9));
+  animation: flashLightningPulse 3.5s infinite alternate ease-in-out;
+}
+
+@keyframes flashLightningPulse {
+  0%, 100% {
+    filter: brightness(1) contrast(1);
+    box-shadow: inset 0 0 20px rgba(243, 176, 28, 0.1);
+  }
+  50% {
+    filter: brightness(1.22) contrast(1.15);
+    box-shadow: inset 0 0 45px rgba(243, 176, 28, 0.32);
+  }
+}
+
+/* ====== SPEED FORCE CINEMATIC TRANSITION ====== */
+
+/* Transition overlay container */
+.transition--flash {
+  background: #000;
+  z-index: 100;
+}
+
+.transition--flash.is-playing {
+  display: block;
+  pointer-events: all;
+}
+
+/* Phase 1: Card charging glow */
+.hero-card--flash.is-charging {
+  z-index: 200;
+  animation: cardCharge 0.6s ease-out forwards;
+}
+
+.hero-card--flash.is-charging .hero-card__symbol {
+  animation: emblemPulse 0.3s ease-in-out infinite alternate;
+}
+
+.hero-card--flash.is-charging::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 2px solid var(--v2-flash-gold);
+  border-radius: 10px;
+  animation: borderElectrify 0.15s linear infinite;
+  z-index: 3;
+}
+
+@keyframes cardCharge {
+  0% { filter: brightness(1) saturate(1); box-shadow: 0 0 0 rgba(243,176,28,0); }
+  40% { filter: brightness(1.4) saturate(1.6); box-shadow: 0 0 40px rgba(243,176,28,0.4); }
+  100% { filter: brightness(2.2) saturate(2); box-shadow: 0 0 120px rgba(243,176,28,0.8), 0 0 300px rgba(243,176,28,0.3); }
+}
+
+@keyframes emblemPulse {
+  0% { transform: scale(1); filter: brightness(1); }
+  100% { transform: scale(1.15); filter: brightness(2.5) drop-shadow(0 0 30px #f3b01c); }
+}
+
+@keyframes borderElectrify {
+  0% { clip-path: inset(0 0 92% 0); opacity: 1; }
+  25% { clip-path: inset(0 92% 0 0); opacity: 0.8; }
+  50% { clip-path: inset(92% 0 0 0); opacity: 1; }
+  75% { clip-path: inset(0 0 0 92%); opacity: 0.8; }
+  100% { clip-path: inset(0 0 92% 0); opacity: 1; }
+}
+
+/* Phase 2: Desaturation of everything else */
+.speed-force-active .hero-card:not(.hero-card--flash),
+.speed-force-active .home__title-wrap,
+.speed-force-active .nav {
+  filter: grayscale(1) brightness(0.3) !important;
+  transition: filter 0.8s ease-out;
+}
+
+/* Phase 3: Time freeze */
+.speed-force-freeze * {
+  animation-play-state: paused !important;
+}
+.speed-force-freeze .hero-card--flash,
+.speed-force-freeze .hero-card--flash * {
+  animation-play-state: running !important;
+}
+
+/* Speed Force tunnel canvas (rendered by Three.js - this is the overlay) */
+#speed-force-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+#speed-force-canvas.active {
+  opacity: 1;
+}
+
+/* Speed Force energy ripple overlay */
+.sf-ripple {
+  position: fixed;
+  inset: 0;
+  z-index: 151;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, transparent 30%, rgba(243,176,28,0.03) 50%, transparent 70%);
+  animation: sfRippleExpand 1.5s ease-out infinite;
+  opacity: 0;
+}
+
+@keyframes sfRippleExpand {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* Time fragment silhouettes */
+.sf-fragment {
+  position: fixed;
+  z-index: 152;
+  pointer-events: none;
+  color: rgba(243,176,28,0.6);
+  font-size: 80px;
+  font-family: Georgia, serif;
+  text-shadow: 0 0 40px rgba(243,176,28,0.8);
+  opacity: 0;
+}
+
+/* Speed break white wall */
+.sf-speed-wall {
+  position: fixed;
+  inset: 0;
+  z-index: 155;
+  background: linear-gradient(180deg, rgba(14,165,233,0.3), rgba(255,255,255,0.95));
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Flash reveal whiteout */
+.sf-whiteout {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Flash emblem formation from electricity */
+.sf-emblem-form {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 200px;
+  height: 200px;
+  z-index: 156;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.sf-emblem-form svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 40px #f3b01c) drop-shadow(0 0 80px rgba(243,176,28,0.5));
+}
+
+.sf-emblem-form svg path {
+  stroke: #f3b01c;
+  stroke-width: 2;
+  fill: rgba(243,176,28,0.9);
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+}
+
+.sf-emblem-form.drawing svg path {
+  animation: drawEmblem 0.8s ease-out forwards;
+}
+
+@keyframes drawEmblem {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Flash page Speed Force ambient effects */
+.flash-mode #atmosphere {
+  filter: hue-rotate(-10deg) saturate(1.2);
+}
+
+/* Micro interactions for Flash page */
+.flash-mode .v2-suit-card:hover,
+.flash-mode .v2-rogue-card:hover,
+.flash-mode .v2-movie-card:hover,
+.flash-mode .v2-comic-card:hover {
+  box-shadow: 0 0 20px rgba(243,176,28,0.15), 0 8px 32px rgba(0,0,0,0.6);
+  transition: box-shadow 0.15s, transform 0.2s;
+}
+
+/* Hover lightning arcs on buttons */
+.flash-mode button:hover,
+.flash-mode .v2-btn-accent:hover {
+  box-shadow: 0 0 15px rgba(243,176,28,0.3), inset 0 0 10px rgba(243,176,28,0.08);
+}
+
+/* Scroll speed trails */
+.flash-mode .v2-timeline-node,
+.flash-mode .v2-suit-card,
+.flash-mode .v2-rogue-card {
+  transition: transform 0.1s linear;
+}
+
+/* Click shockwave */
+.sf-click-wave {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  border: 2px solid rgba(243,176,28,0.6);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 20;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 1;
+}
+
+/* Motion blur effect on scroll */
+.flash-mode.is-scrolling .hero-page--flash .v2-content {
+  filter: blur(0.3px);
+  transition: filter 0.05s;
+}
+
+/* Background lightning flash */
+@keyframes bgLightningFlash {
+  0%, 95%, 100% { opacity: 0; }
+  96% { opacity: 0.15; }
+  97% { opacity: 0; }
+  98% { opacity: 0.1; }
+}
+
+.flash-mode::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(243,176,28,0.3), transparent 60%);
+  pointer-events: none;
+  z-index: 1;
+  animation: bgLightningFlash 8s infinite;
+}
+
+/* Mouse spark trails */
+.v2-flash-spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--v2-flash-gold);
+  box-shadow: 0 0 10px var(--v2-flash-gold), 0 0 20px rgba(243,176,28,0.4);
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sf-fragment { font-size: 40px; }
+  .sf-emblem-form { width: 120px; height: 120px; }
+}

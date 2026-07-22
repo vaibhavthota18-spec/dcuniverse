@@ -1,0 +1,2003 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DC Universe | Cinematic Experience</title>
+  <meta name="description" content="A premium cinematic DC Universe web experience." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="v2-styles.css" />
+  <link rel="stylesheet" href="compare-heroes.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+</head>
+<body>
+  <canvas id="atmosphere" aria-hidden="true"></canvas>
+  <canvas id="speed-force-canvas" aria-hidden="true"></canvas>
+
+  <section class="intro" id="intro" aria-label="DC Universe cinematic intro">
+  </section>
+
+  <nav class="nav" aria-label="Primary">
+    <button class="nav__logo" type="button" data-home>DC</button>
+    <div class="nav__links">
+      <button type="button" data-go="batman">Batman</button>
+      <button type="button" data-go="superman">Superman</button>
+      <button type="button" data-go="flash">Flash</button>
+      <button type="button" data-go="compare">Compare</button>
+      <button type="button" data-home>Home</button>
+    </div>
+    <span class="nav__indicator" aria-hidden="true"></span>
+  </nav>
+
+  <main>
+    <section class="home screen is-active" id="home" aria-label="Choose a hero">
+      <div class="home__ambient"></div>
+      <div class="home__title-wrap">
+        <p class="kicker">Choose your path</p>
+        <h1 class="home__title">Choose Your Hero</h1>
+      </div>
+      <div class="choice-grid">
+        <article class="hero-card hero-card--batman" data-select="batman" tabindex="0">
+          <div class="hero-card__weather"></div>
+          <div class="hero-card__symbol"></div>
+          <div class="hero-card__cape"></div>
+          <div class="hero-card__copy">
+            <span>The Dark Knight</span>
+            <h2>Batman</h2>
+            <button type="button">Enter Gotham</button>
+          </div>
+        </article>
+
+        <article class="hero-card hero-card--superman" data-select="superman" tabindex="0">
+          <div class="hero-card__weather"></div>
+          <div class="hero-card__symbol"></div>
+          <div class="hero-card__cape"></div>
+          <div class="hero-card__copy">
+            <span>The Man of Steel</span>
+            <h2>Superman</h2>
+            <button type="button">Enter Metropolis</button>
+          </div>
+        </article>
+
+        <article class="hero-card hero-card--flash" data-select="flash" tabindex="0">
+          <div class="hero-card__weather"></div>
+          <div class="hero-card__symbol"></div>
+          <div class="hero-card__cape"></div>
+          <div class="hero-card__copy">
+            <span>The Fastest Man Alive</span>
+            <h2>Flash</h2>
+            <button type="button">Enter Speed Force</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="transition transition--batman" id="batman-transition" aria-hidden="true">
+      <div class="rain"></div>
+      <div class="lightning"></div>
+      <div class="bat-signal"></div>
+      <div class="walker walker--batman">
+        <span class="eyes"></span>
+        <span class="cape cape--dark"></span>
+      </div>
+    </section>
+
+    <section class="transition transition--superman" id="superman-transition" aria-hidden="true">
+      <div class="cloud-curtain"></div>
+      <div class="sunburst"></div>
+      <div class="flying-cape"></div>
+      <div class="landing-shock"></div>
+    </section>
+
+    <section class="transition transition--flash" id="flash-transition" aria-hidden="true">
+      <div class="flash-sparks"></div>
+      <div class="flash-electric-grid"></div>
+      <div class="flash-cracks"></div>
+      <div class="flash-tunnel">
+        <div class="tunnel-ring"></div>
+        <div class="tunnel-ring"></div>
+        <div class="tunnel-ring"></div>
+        <div class="tunnel-ring"></div>
+        <div class="tunnel-ring"></div>
+      </div>
+      <div class="flash-transition-logo"></div>
+      <div class="flash-strike"></div>
+    </section>
+
+    <!-- BATMAN DETAILS PAGE -->
+    <section class="hero-page hero-page--batman screen" id="batman">
+      <div class="skyline skyline--gotham"></div>
+      <div class="moon"></div>
+      <div class="bats"></div>
+      <div class="rain rain--page"></div>
+      <div class="page-hero">
+        <p class="kicker">Guardian of Gotham</p>
+        <h2>Batman</h2>
+        <p>The World's Greatest Detective</p>
+        <div class="micro-lines">
+          <span>Master strategist.</span>
+          <span>Guardian of Gotham.</span>
+          <span>Fear is his weapon.</span>
+        </div>
+      </div>
+      <div class="section-deck" data-accordion="batman">
+        <button class="story-card is-open" type="button">
+          <span>Origin</span>
+          <strong>Crime Alley. A vow. A symbol.</strong>
+        </button>
+        <button class="story-card" type="button">
+          <span>Allies</span>
+          <strong>Alfred. Gordon. Robin. Fox.</strong>
+        </button>
+        <button class="story-card" type="button">
+          <span>Enemies</span>
+          <strong>Joker. Bane. Riddler. Fear.</strong>
+        </button>
+        <button class="story-card" type="button">
+          <span>Movies</span>
+          <strong>Shadows, armor, thunder.</strong>
+        </button>
+        <button class="story-card" type="button">
+          <span>Comics</span>
+          <strong>Detective myth in ink.</strong>
+        </button>
+      </div>
+
+      <!-- VERSION 2.0 RICH SECTIONS -->
+      <div class="v2-content">
+        <!-- 1. Interactive Timeline -->
+        <section class="v2-block timeline-section">
+          <h3 class="v2-section-title">Timeline of the Bat</h3>
+          <div class="v2-timeline-container">
+            <div class="v2-timeline-track" id="batman-timeline">
+              
+              <div class="v2-timeline-node" data-year="1939">
+                <div class="node-bullet"></div>
+                <div class="node-year">1939</div>
+                <div class="node-card">
+                  <h4>First Appearance</h4>
+                  <p class="node-type">Comic Premiere</p>
+                  <p class="node-desc">Batman debuts in Detective Comics #27. Created by Bob Kane &amp; Bill Finger.</p>
+                  <span class="node-meta">Creators: Bob Kane, Bill Finger</span>
+                  <span class="node-meta">Publisher: DC Comics</span>
+                  <button type="button" class="v2-btn-accent" data-details="bat-comic-1939">Details</button>
+                </div>
+              </div>
+
+              <div class="v2-timeline-node" data-year="1966">
+                <div class="node-bullet"></div>
+                <div class="node-year">1966</div>
+                <div class="node-card">
+                  <h4>Batman TV Series</h4>
+                  <p class="node-type">Television</p>
+                  <p class="node-desc">Adam West stars in the classic campy pop-art television series.</p>
+                  <span class="node-meta">Director: William Dozier</span>
+                  <span class="node-meta">IMDb: 7.5 // 25 Min</span>
+                  <button type="button" class="v2-btn-accent" data-details="bat-tv-1966">Details</button>
+                </div>
+              </div>
+
+              <div class="v2-timeline-node" data-year="1989">
+                <div class="node-bullet"></div>
+                <div class="node-year">1989</div>
+                <div class="node-card">
+                  <h4>Tim Burton's Batman</h4>
+                  <p class="node-type">Feature Film</p>
+                  <p class="node-desc">Michael Keaton is Batman, Jack Nicholson is the Joker. A gothic classic.</p>
+                  <span class="node-meta">Director: Tim Burton</span>
+                  <span class="node-meta">IMDb: 7.5 // 126 Min</span>
+                  <button type="button" class="v2-btn-accent" data-details="bat-movie-1989">Details</button>
+                </div>
+              </div>
+
+              <div class="v2-timeline-node" data-year="2005">
+                <div class="node-bullet"></div>
+                <div class="node-year">2005</div>
+                <div class="node-card">
+                  <h4>Batman Begins</h4>
+                  <p class="node-type">Feature Film</p>
+                  <p class="node-desc">Nolan rebuilds the origin story with Christian Bale and a gritty realism.</p>
+                  <span class="node-meta">Director: Christopher Nolan</span>
+                  <span class="node-meta">IMDb: 8.2 // 140 Min</span>
+                  <button type="button" class="v2-btn-accent" data-details="bat-movie-2005">Details</button>
+                </div>
+              </div>
+
+              <div class="v2-timeline-node" data-year="2008">
+                <div class="node-bullet"></div>
+                <div class="node-year">2008</div>
+                <div class="node-card">
+                  <h4>The Dark Knight</h4>
+                  <p class="node-type">Feature Film</p>
+                  <p class="node-desc">A masterpiece. Heath Ledger delivers an iconic role as the Joker.</p>
+                  <span class="node-meta">Director: Christopher Nolan</span>
+                  <span class="node-meta">IMDb: 9.0 // 152 Min</span>
+                  <button type="button" class="v2-btn-accent" data-details="bat-movie-2008">Details</button>
+                </div>
+              </div>
+
+              <div class="v2-timeline-node" data-year="2012">
+                <div class="node-bullet"></div>
+                <div class="node-year">2012</div>
+                <div class="node-card">
+                  <h4>The Dark Knight Rises</h4>
+                  <p class="node-type">Feature Film</p>
+                  <p class="node-desc">Tom Hardy's Bane challenges Batman in the climax of the trilogy.</p>
+                  <span class="node-meta">Director: Christopher Nolan</span>
+                  <span class="node-meta">IMDb: 8.4 // 164 Min</span>
+                  <button type="button" class="v2-btn-accent" data-details="bat-movie-2012">Details</button>
+                </div>
+              </div>
+
+              <div class="v2-timeline-node" data-year="2022">
+                <div class="node-bullet"></div>
+                <div class="node-year">2022</div>
+                <div class="node-card">
+                  <h4>The Batman</h4>
+                  <p class="node-type">Feature Film</p>
+                  <p class="node-desc">Matt Reeves directs Robert Pattinson in a detective-noir styled epic.</p>
+                  <span class="node-meta">Director: Matt Reeves</span>
+                  <span class="node-meta">IMDb: 7.8 // 176 Min</span>
+                  <button type="button" class="v2-btn-accent" data-details="bat-movie-2022">Details</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Suit Gallery -->
+        <section class="v2-block suits-section">
+          <h3 class="v2-section-title">The Suit Vault</h3>
+          <div class="v2-suits-grid">
+            
+            <div class="v2-suit-card" data-suit="keaton89">
+              <div class="suit-spotlight"></div>
+              <div class="suit-glow-shield"></div>
+              <h4>Keaton (1989)</h4>
+              <p>Stiff all-black rubber armor with the classic bright yellow utility belt.</p>
+              <button type="button" class="v2-btn-outline" data-suit-info="keaton89">Examine</button>
+            </div>
+
+            <div class="v2-suit-card" data-suit="kilmer95">
+              <div class="suit-spotlight"></div>
+              <div class="suit-glow-shield"></div>
+              <h4>Kilmer (1995)</h4>
+              <p>Sonar-capable tactical suit featuring metallic plating and sleek night lenses.</p>
+              <button type="button" class="v2-btn-outline" data-suit-info="kilmer95">Examine</button>
+            </div>
+
+            <div class="v2-suit-card" data-suit="clooney97">
+              <div class="suit-spotlight"></div>
+              <div class="suit-glow-shield"></div>
+              <h4>Clooney (1997)</h4>
+              <p>Dark metallic blue-toned armor plates with sculpted muscle anatomy details.</p>
+              <button type="button" class="v2-btn-outline" data-suit-info="clooney97">Examine</button>
+            </div>
+
+            <div class="v2-suit-card" data-suit="bale08">
+              <div class="suit-spotlight"></div>
+              <div class="suit-glow-shield"></div>
+              <h4>Bale (2008)</h4>
+              <p>Highly flexible tactical mesh plates separated over a graphite weave.</p>
+              <button type="button" class="v2-btn-outline" data-suit-info="bale08">Examine</button>
+            </div>
+
+            <div class="v2-suit-card" data-suit="affleck16">
+              <div class="suit-spotlight"></div>
+              <div class="suit-glow-shield"></div>
+              <h4>Affleck (2016)</h4>
+              <p>Reinforced fabric-like carbon weave suit designed for raw close combat.</p>
+              <button type="button" class="v2-btn-outline" data-suit-info="affleck16">Examine</button>
+            </div>
+
+            <div class="v2-suit-card" data-suit="pattinson22">
+              <div class="suit-spotlight"></div>
+              <div class="suit-glow-shield"></div>
+              <h4>Pattinson (2022)</h4>
+              <p>Segmented, modular tactical gear with a handcrafted leather cowl and collar.</p>
+              <button type="button" class="v2-btn-outline" data-suit-info="pattinson22">Examine</button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 3. Rogues Gallery -->
+        <section class="v2-block rogues-section">
+          <h3 class="v2-section-title">Rogues Gallery</h3>
+          <div class="v2-rogues-grid">
+            
+            <div class="v2-rogue-card" data-rogue="joker">
+              <div class="rogue-bg-tint bg--joker"></div>
+              <h4>Joker</h4>
+              <p class="rogue-title">The Clown Prince of Crime</p>
+              <p class="rogue-bio">Gotham's ultimate agent of chaos. An unpredictable criminal mastermind.</p>
+              <div class="rogue-details">
+                <span><strong>Powers:</strong> Toxic Chem, High Intellect</span>
+                <span><strong>Key Comic:</strong> The Killing Joke</span>
+              </div>
+            </div>
+
+            <div class="v2-rogue-card" data-rogue="bane">
+              <div class="rogue-bg-tint bg--bane"></div>
+              <h4>Bane</h4>
+              <p class="rogue-title">The Man Who Broke the Bat</p>
+              <p class="rogue-bio">Escaped a life sentence in prison. Venom-fueled strategic mercenary.</p>
+              <div class="rogue-details">
+                <span><strong>Powers:</strong> Super strength, tactical mind</span>
+                <span><strong>Key Comic:</strong> Knightfall</span>
+              </div>
+            </div>
+
+            <div class="v2-rogue-card" data-rogue="riddler">
+              <div class="rogue-bg-tint bg--riddler"></div>
+              <h4>Riddler</h4>
+              <p class="rogue-title">The Enigma of Gotham</p>
+              <p class="rogue-bio">Obsessive criminal genius who leaves complex clues and mechanical traps.</p>
+              <div class="rogue-details">
+                <span><strong>Powers:</strong> Genius puzzles, engineering</span>
+                <span><strong>Key Comic:</strong> Hush</span>
+              </div>
+            </div>
+
+            <div class="v2-rogue-card" data-rogue="penguin">
+              <div class="rogue-bg-tint bg--penguin"></div>
+              <h4>Penguin</h4>
+              <p class="rogue-title">The Gotham Kingpin</p>
+              <p class="rogue-bio">Mob boss operating from the Iceberg Lounge. Uses weaponized umbrellas.</p>
+              <div class="rogue-details">
+                <span><strong>Powers:</strong> Crime syndicate, Umbrella tech</span>
+                <span><strong>Key Comic:</strong> No Man's Land</span>
+              </div>
+            </div>
+
+            <div class="v2-rogue-card" data-rogue="scarecrow">
+              <div class="rogue-bg-tint bg--scarecrow"></div>
+              <h4>Scarecrow</h4>
+              <p class="rogue-title">The Master of Fear</p>
+              <p class="rogue-bio">Disgraced professor who uses synthetic gas to manifest deep phobias.</p>
+              <div class="rogue-details">
+                <span><strong>Powers:</strong> Fear toxins, psychology</span>
+                <span><strong>Key Comic:</strong> Knight Terrors</span>
+              </div>
+            </div>
+
+            <div class="v2-rogue-card" data-rogue="deathstroke">
+              <div class="rogue-bg-tint bg--deathstroke"></div>
+              <h4>Deathstroke</h4>
+              <p class="rogue-title">The Ultimate Assassin</p>
+              <p class="rogue-bio">Super-soldier contract killer. Highly proficient in tactical weaponry.</p>
+              <div class="rogue-details">
+                <span><strong>Powers:</strong> Enhanced reflexes, martial arts</span>
+                <span><strong>Key Comic:</strong> Judas Contract</span>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 4. Interactive Gotham Map -->
+        <section class="v2-block map-section">
+          <h3 class="v2-section-title">Gotham City Map</h3>
+          <div class="v2-map-container" id="gotham-map-wrap">
+            <div class="v2-map-canvas" id="gotham-svg-canvas">
+              <!-- Illustrated styled elements grid -->
+              <svg viewBox="0 0 800 500" class="v2-map-svg" id="gotham-svg-root">
+                <defs>
+                  <radialGradient id="radar-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#f5c95a" stop-opacity="1" />
+                    <stop offset="100%" stop-color="#f5c95a" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <!-- Stylized landmass and roads -->
+                <path d="M 50,400 Q 150,380 200,320 T 450,300 T 750,400" fill="none" stroke="rgba(245,201,90,0.12)" stroke-width="4" />
+                <path d="M 120,50 L 150,450" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2" />
+                <path d="M 50,220 L 750,260" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2" />
+                <circle cx="400" cy="250" r="180" fill="none" stroke="rgba(245,201,90,0.05)" stroke-width="1" />
+                
+                <!-- Pins -->
+                <g class="map-pin" data-loc="manor" transform="translate(180, 110)">
+                  <circle r="22" fill="url(#radar-glow)" class="radar-ping" />
+                  <circle r="6" fill="#f5c95a" class="pin-dot" />
+                </g>
+                <g class="map-pin" data-loc="cave" transform="translate(150, 160)">
+                  <circle r="22" fill="url(#radar-glow)" class="radar-ping" />
+                  <circle r="6" fill="#f5c95a" class="pin-dot" />
+                </g>
+                <g class="map-pin" data-loc="arkham" transform="translate(110, 320)">
+                  <circle r="22" fill="url(#radar-glow)" class="radar-ping" />
+                  <circle r="6" fill="#f5c95a" class="pin-dot" />
+                </g>
+                <g class="map-pin" data-loc="tower" transform="translate(480, 210)">
+                  <circle r="22" fill="url(#radar-glow)" class="radar-ping" />
+                  <circle r="6" fill="#f5c95a" class="pin-dot" />
+                </g>
+                <g class="map-pin" data-loc="alley" transform="translate(440, 290)">
+                  <circle r="22" fill="url(#radar-glow)" class="radar-ping" />
+                  <circle r="6" fill="#f5c95a" class="pin-dot" />
+                </g>
+                <g class="map-pin" data-loc="chemicals" transform="translate(620, 150)">
+                  <circle r="22" fill="url(#radar-glow)" class="radar-ping" />
+                  <circle r="6" fill="#f5c95a" class="pin-dot" />
+                </g>
+                <g class="map-pin" data-loc="gcpd" transform="translate(560, 310)">
+                  <circle r="22" fill="url(#radar-glow)" class="radar-ping" />
+                  <circle r="6" fill="#f5c95a" class="pin-dot" />
+                </g>
+              </svg>
+            </div>
+            <div class="v2-map-sidebar" id="gotham-map-sidebar">
+              <h4>Tactical Map Active</h4>
+              <p class="sidebar-tip">Select a localized coordinate ping on the radar display grid to zoom and view intelligence reports.</p>
+              <div class="sidebar-details" id="gotham-details-panel"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Movie Collection -->
+        <section class="v2-block movies-section">
+          <h3 class="v2-section-title">Cinematic Posters</h3>
+          <div class="v2-movies-grid">
+            
+            <div class="v2-movie-card" data-movie="bat89">
+              <div class="poster-3d-wrap">
+                <div class="poster-reflection"></div>
+                <div class="poster-backing movie-batman-89"></div>
+                <div class="poster-meta">
+                  <h4>Batman</h4>
+                  <p>1989 // Tim Burton</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="v2-movie-card" data-movie="begins05">
+              <div class="poster-3d-wrap">
+                <div class="poster-reflection"></div>
+                <div class="poster-backing movie-batman-begins"></div>
+                <div class="poster-meta">
+                  <h4>Batman Begins</h4>
+                  <p>2005 // Christopher Nolan</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="v2-movie-card" data-movie="tdk08">
+              <div class="poster-3d-wrap">
+                <div class="poster-reflection"></div>
+                <div class="poster-backing movie-batman-tdk"></div>
+                <div class="poster-meta">
+                  <h4>The Dark Knight</h4>
+                  <p>2008 // Christopher Nolan</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="v2-movie-card" data-movie="thebatman22">
+              <div class="poster-3d-wrap">
+                <div class="poster-reflection"></div>
+                <div class="poster-backing movie-batman-2022"></div>
+                <div class="poster-meta">
+                  <h4>The Batman</h4>
+                  <p>2022 // Matt Reeves</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 6. Comic Library -->
+        <section class="v2-block comics-section">
+          <h3 class="v2-section-title">Comic Library</h3>
+          <div class="v2-comics-grid">
+            
+            <div class="v2-comic-card" data-comic="yearone">
+              <div class="comic-cover cover-year-one">
+                <div class="comic-spine"></div>
+              </div>
+              <h4>Year One</h4>
+              <p>Frank Miller // 1987</p>
+              <button type="button" class="v2-btn-text" data-comic-open="yearone">Open Synopsis</button>
+            </div>
+
+            <div class="v2-comic-card" data-comic="killingjoke">
+              <div class="comic-cover cover-killing-joke">
+                <div class="comic-spine"></div>
+              </div>
+              <h4>The Killing Joke</h4>
+              <p>Alan Moore // 1988</p>
+              <button type="button" class="v2-btn-text" data-comic-open="killingjoke">Open Synopsis</button>
+            </div>
+
+            <div class="v2-comic-card" data-comic="longhalloween">
+              <div class="comic-cover cover-long-halloween">
+                <div class="comic-spine"></div>
+              </div>
+              <h4>The Long Halloween</h4>
+              <p>Jeph Loeb // 1996</p>
+              <button type="button" class="v2-btn-text" data-comic-open="longhalloween">Open Synopsis</button>
+            </div>
+
+            <div class="v2-comic-card" data-comic="courtowls">
+              <div class="comic-cover cover-court-owls">
+                <div class="comic-spine"></div>
+              </div>
+              <h4>Court of Owls</h4>
+              <p>Scott Snyder // 2011</p>
+              <button type="button" class="v2-btn-text" data-comic-open="courtowls">Open Synopsis</button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 7. Character Stats -->
+        <section class="v2-block stats-section">
+          <h3 class="v2-section-title">Tactical Combat Stats</h3>
+          <div class="v2-stats-flex" id="batman-stats-container">
+            
+            <div class="v2-stat-gauge" data-value="95">
+              <svg viewBox="0 0 100 100" class="gauge-svg">
+                <circle cx="50" cy="50" r="42" class="gauge-bg" />
+                <circle cx="50" cy="50" r="42" class="gauge-fill val--batman" stroke-dasharray="264" stroke-dashoffset="264" />
+              </svg>
+              <div class="gauge-label">
+                <span class="gauge-num">95%</span>
+                <p>Combat</p>
+              </div>
+            </div>
+
+            <div class="v2-stat-gauge" data-value="98">
+              <svg viewBox="0 0 100 100" class="gauge-svg">
+                <circle cx="50" cy="50" r="42" class="gauge-bg" />
+                <circle cx="50" cy="50" r="42" class="gauge-fill val--batman" stroke-dasharray="264" stroke-dashoffset="264" />
+              </svg>
+              <div class="gauge-label">
+                <span class="gauge-num">98%</span>
+                <p>Intelligence</p>
+              </div>
+            </div>
+
+            <div class="v2-stat-gauge" data-value="92">
+              <svg viewBox="0 0 100 100" class="gauge-svg">
+                <circle cx="50" cy="50" r="42" class="gauge-bg" />
+                <circle cx="50" cy="50" r="42" class="gauge-fill val--batman" stroke-dasharray="264" stroke-dashoffset="264" />
+              </svg>
+              <div class="gauge-label">
+                <span class="gauge-num">92%</span>
+                <p>Technology</p>
+              </div>
+            </div>
+
+            <div class="v2-stat-gauge" data-value="96">
+              <svg viewBox="0 0 100 100" class="gauge-svg">
+                <circle cx="50" cy="50" r="42" class="gauge-bg" />
+                <circle cx="50" cy="50" r="42" class="gauge-fill val--batman" stroke-dasharray="264" stroke-dashoffset="264" />
+              </svg>
+              <div class="gauge-label">
+                <span class="gauge-num">96%</span>
+                <p>Stealth</p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 8. Recommended Watch Order -->
+        <section class="v2-block watch-section">
+          <h3 class="v2-section-title">Watch &amp; Read Guide</h3>
+          <div class="v2-watch-grid">
+            
+            <div class="v2-watch-card">
+              <h4>Recommended Movie Order</h4>
+              <ul class="watch-list">
+                <li><span>1</span> Batman Begins (2005)</li>
+                <li><span>2</span> The Dark Knight (2008)</li>
+                <li><span>3</span> The Dark Knight Rises (2012)</li>
+                <li><span>4</span> The Batman (2022)</li>
+              </ul>
+            </div>
+
+            <div class="v2-watch-card">
+              <h4>Essential Comic Reading</h4>
+              <ul class="watch-list">
+                <li><span>1</span> Batman: Year One</li>
+                <li><span>2</span> The Long Halloween</li>
+                <li><span>3</span> The Killing Joke</li>
+                <li><span>4</span> Batman: Court of Owls</li>
+              </ul>
+            </div>
+
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- SUPERMAN DETAILS PAGE -->
+    <section class="hero-page hero-page--superman screen" id="superman">
+      <div class="skyline skyline--metro"></div>
+      <div class="solar-flare"></div>
+      <div class="clouds"></div>
+      <div class="birds"></div>
+      <div class="page-hero">
+        <p class="kicker">Symbol of Hope</p>
+        <h2>Superman</h2>
+        <p>The Last Son of Krypton</p>
+        <div class="micro-lines">
+          <span>Hope.</span>
+          <span>Strength.</span>
+          <span>Justice.</span>
+        </div>
+      </div>
+      <div class="section-deck" data-accordion="superman">
+        <button class="story-card is-open" type="button">
+          <span>Origin</span>
+          <strong>Krypton falls. Smallville rises.</strong>
+        </button>
+        <button class="story-card" type="button">
+          <span>Powers</span>
+          <strong>Flight. Heat. Speed. Strength.</strong>
+        </button>
+        <button class="story-card" type="button">
+          <span>Family</span>
+          <strong>Lois. Kara. The Kents.</strong>
+        </button>
+        <button class="story-card" type="button">
+          <span>Enemies</span>
+          <strong>Luthor. Zod. Darkseid.</strong>
+        </button>
+        <button class="story-card" type="button">
+          <span>Comics</span>
+          <strong>Golden light on paper.</strong>
+        </button>
+      </div>
+
+      <!-- VERSION 2.0 RICH SECTIONS -->
+      <div class="v2-content">
+        <!-- 1. Interactive Timeline -->
+        <section class="v2-block timeline-section">
+          <h3 class="v2-section-title">Timeline of the Sun</h3>
+          <div class="v2-timeline-container">
+            <div class="v2-timeline-track" id="superman-timeline">
+              
+              <div class="v2-timeline-node" data-year="1938">
+                <div class="node-bullet"></div>
+                <div class="node-year">1938</div>
+                <div class="node-card">
+                  <h4>First Appearance</h4>
+                  <p class="node-type">Comic Premiere</p>
+                  <p class="node-desc">Superman debuts in Action Comics #1. Created by Jerry Siegel and Joe Shuster.</p>
+                  <span class="node-meta">Creators: Jerry Siegel, Joe Shuster</span>
+                  <span class="node-meta">Publisher: DC Comics</span>
+                  <button type="button" class="v2-btn-accent" data-details="sup-comic-1938">Details</button>
+                </div>
+              </div>
+
+              <div class="v2-timeline-node" data-year="1978">
+                <div class="node-bullet"></div>
+                <div class="node-year">1978</div>
+                <div class="node-card">
+                  <h4>Superman: The Movie</h4>
+                  <p class="node-type">Feature Film</p>
+                  <p class="node-desc">Christopher Reeve delivers the legendary performance. You will believe a man can fly.</p>
+                  <span class="node-meta">Director: Richard Donner</span>
+                  <span class="node-meta">IMDb: 7.3 // 143 Min</span>
+                  <button type="button" class="v2-btn-accent" data-details="sup-movie-1978">Details</button>
+                </div>
+              </div>
+
+              <div class="v2-timeline-node" data-year="2001">
+                <div class="node-bullet"></div>
+                <div class="node-year">2001</div>
+                <div class="node-card">
+                  <h4>Smallville Series</h4>
+                  <p class="node-type">Television</p>
+                  <p class="node-desc">Tom Welling portrays a young Clark Kent discovering his powers in Kansas.</p>
+                  <span class="node-meta">Creators: Gough &amp; Millar</span>
+                  <span class="node-meta">IMDb: 7.5 // 45 Min</span>
+                  <button type="button" class="v2-btn-accent" data-details="sup-tv-2001">Details</button>
+                </div>
+              </div>
+
+              <div class="v2-timeline-node" data-year="2013">
+                <div class="node-bullet"></div>
+                <div class="node-year">2013</div>
+                <div class="node-card">
+                  <h4>Man of Steel</h4>
+                  <p class="node-type">Feature Film</p>
+                  <p class="node-desc">Henry Cavill stars in Zack Snyder's modern epic reimagining of Krypton's last son.</p>
+                  <span class="node-meta">Director: Zack Snyder</span>
+                  <span class="node-meta">IMDb: 7.1 // 143 Min</span>
+                  <button type="button" class="v2-btn-accent" data-details="sup-movie-2013">Details</button>
+                </div>
+              </div>
+
+              <div class="v2-timeline-node" data-year="2016">
+                <div class="node-bullet"></div>
+                <div class="node-year">2016</div>
+                <div class="node-card">
+                  <h4>Batman v Superman</h4>
+                  <p class="node-type">Feature Film</p>
+                  <p class="node-desc">Gladiator match. Son of Krypton vs. Knight of Gotham in a clash of ideals.</p>
+                  <span class="node-meta">Director: Zack Snyder</span>
+                  <span class="node-meta">IMDb: 6.5 // 151 Min</span>
+                  <button type="button" class="v2-btn-accent" data-details="sup-movie-2016">Details</button>
+                </div>
+              </div>
+
+              <div class="v2-timeline-node" data-year="2021">
+                <div class="node-bullet"></div>
+                <div class="node-year">2021</div>
+                <div class="node-card">
+                  <h4>Zack Snyder's Justice League</h4>
+                  <p class="node-type">Feature Film</p>
+                  <p class="node-desc">The ultimate assembly. Superman rises in the black suit to lead the League.</p>
+                  <span class="node-meta">Director: Zack Snyder</span>
+                  <span class="node-meta">IMDb: 8.0 // 242 Min</span>
+                  <button type="button" class="v2-btn-accent" data-details="sup-movie-2021">Details</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Suit Gallery -->
+        <section class="v2-block suits-section">
+          <h3 class="v2-section-title">The Suit Vault</h3>
+          <div class="v2-suits-grid">
+            
+            <div class="v2-suit-card" data-suit="reeve78">
+              <div class="suit-spotlight"></div>
+              <div class="suit-glow-shield val--superman"></div>
+              <h4>Reeve (1978)</h4>
+              <p>Bright blue and red form-fitting suit, yellow belt, and classic flowing fabric cape.</p>
+              <button type="button" class="v2-btn-outline" data-suit-info="reeve78">Examine</button>
+            </div>
+
+            <div class="v2-suit-card" data-suit="routh06">
+              <div class="suit-spotlight"></div>
+              <div class="suit-glow-shield val--superman"></div>
+              <h4>Routh (2006)</h4>
+              <p>Deep red textured cape and trunks, with a smaller rubberized chest S-shield.</p>
+              <button type="button" class="v2-btn-outline" data-suit-info="routh06">Examine</button>
+            </div>
+
+            <div class="v2-suit-card" data-suit="cavill13">
+              <div class="suit-spotlight"></div>
+              <div class="suit-glow-shield val--superman"></div>
+              <h4>Cavill (2013)</h4>
+              <p>Chainmail-styled mesh texture, rich blue tones, omitting red trunks for streamlined armor.</p>
+              <button type="button" class="v2-btn-outline" data-suit-info="cavill13">Examine</button>
+            </div>
+
+            <div class="v2-suit-card" data-suit="hoechlin21">
+              <div class="suit-spotlight"></div>
+              <div class="suit-glow-shield val--superman"></div>
+              <h4>Hoechlin (2021)</h4>
+              <p>Modern athletic weave texture with custom cape-shoulders buckle mountings.</p>
+              <button type="button" class="v2-btn-outline" data-suit-info="hoechlin21">Examine</button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 3. Rogues Gallery -->
+        <section class="v2-block rogues-section">
+          <h3 class="v2-section-title">Metropolis Threats</h3>
+          <div class="v2-rogues-grid">
+            
+            <div class="v2-rogue-card" data-rogue="luthor">
+              <div class="rogue-bg-tint bg--luthor"></div>
+              <h4>Lex Luthor</h4>
+              <p class="rogue-title">The Corporate Genius</p>
+              <p class="rogue-bio">CEO of LexCorp. Possesses an obsessive hatred for alien power, using intellect and warsuits.</p>
+              <div class="rogue-details">
+                <span><strong>Powers:</strong> Genius tech, Kryptonite weaponry</span>
+                <span><strong>Key Comic:</strong> Lex Luthor: Man of Steel</span>
+              </div>
+            </div>
+
+            <div class="v2-rogue-card" data-rogue="zod">
+              <div class="rogue-bg-tint bg--zod"></div>
+              <h4>General Zod</h4>
+              <p class="rogue-title">The Military Commander</p>
+              <p class="rogue-bio">Kryptonian army general who seeks to rebuild Krypton at any cost, regardless of human lives.</p>
+              <div class="rogue-details">
+                <span><strong>Powers:</strong> Same as Superman, military tactics</span>
+                <span><strong>Key Comic:</strong> Superman: Last Son</span>
+              </div>
+            </div>
+
+            <div class="v2-rogue-card" data-rogue="brainiac">
+              <div class="rogue-bg-tint bg--brainiac"></div>
+              <h4>Brainiac</h4>
+              <p class="rogue-title">The Collector of Worlds</p>
+              <p class="rogue-bio">Cold technopathic alien intellect. Shrinks and bottles planetary capital cities.</p>
+              <div class="rogue-details">
+                <span><strong>Powers:</strong> Tech control, hyper-intellect</span>
+                <span><strong>Key Comic:</strong> Brainiac</span>
+              </div>
+            </div>
+
+            <div class="v2-rogue-card" data-rogue="darkseid">
+              <div class="rogue-bg-tint bg--darkseid"></div>
+              <h4>Darkseid</h4>
+              <p class="rogue-title">The Lord of Apokolips</p>
+              <p class="rogue-bio">Warlord of a hellish industrial planet, obsessed with conquering the Anti-Life Equation.</p>
+              <div class="rogue-details">
+                <span><strong>Powers:</strong> Omega beams, supreme strength</span>
+                <span><strong>Key Comic:</strong> Cosmic Odyssey</span>
+              </div>
+            </div>
+
+            <div class="v2-rogue-card" data-rogue="doomsday">
+              <div class="rogue-bg-tint bg--doomsday"></div>
+              <h4>Doomsday</h4>
+              <p class="rogue-title">The Kryptonian Mutation</p>
+              <p class="rogue-bio">Prehistoric bio-engineered killing machine that adapts and evolves to overcome any threat.</p>
+              <div class="rogue-details">
+                <span><strong>Powers:</strong> Unstoppable strength, adaptation</span>
+                <span><strong>Key Comic:</strong> The Death of Superman</span>
+              </div>
+            </div>
+
+            <div class="v2-rogue-card" data-rogue="parasite">
+              <div class="rogue-bg-tint bg--parasite"></div>
+              <h4>Parasite</h4>
+              <p class="rogue-title">The Energy Thief</p>
+              <p class="rogue-bio">Mutated janitor Rudy Jones. Absorbs physical energy and superpowers upon skin contact.</p>
+              <div class="rogue-details">
+                <span><strong>Powers:</strong> Life force and ability absorption</span>
+                <span><strong>Key Comic:</strong> Superman: Secret Origin</span>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 4. Interactive Metropolis Map -->
+        <section class="v2-block map-section">
+          <h3 class="v2-section-title">Metropolis City Map</h3>
+          <div class="v2-map-container" id="metro-map-wrap">
+            <div class="v2-map-canvas" id="metro-svg-canvas">
+              <svg viewBox="0 0 800 500" class="v2-map-svg" id="metro-svg-root">
+                <defs>
+                  <radialGradient id="radar-glow-blue" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#4296f5" stop-opacity="1" />
+                    <stop offset="100%" stop-color="#4296f5" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <!-- Stylized landmass and roads -->
+                <path d="M 50,250 Q 250,220 400,280 T 750,250" fill="none" stroke="rgba(66,150,245,0.12)" stroke-width="4" />
+                <path d="M 300,50 L 320,450" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2" />
+                <path d="M 50,150 L 750,180" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2" />
+                <circle cx="400" cy="250" r="160" fill="none" stroke="rgba(66,150,245,0.05)" stroke-width="1" />
+                
+                <!-- Pins -->
+                <g class="map-pin pin--blue" data-loc="planet" transform="translate(390, 190)">
+                  <circle r="22" fill="url(#radar-glow-blue)" class="radar-ping" />
+                  <circle r="6" fill="#4296f5" class="pin-dot" />
+                </g>
+                <g class="map-pin pin--blue" data-loc="lexcorp" transform="translate(480, 240)">
+                  <circle r="22" fill="url(#radar-glow-blue)" class="radar-ping" />
+                  <circle r="6" fill="#4296f5" class="pin-dot" />
+                </g>
+                <g class="map-pin pin--blue" data-loc="smallville" transform="translate(180, 360)">
+                  <circle r="22" fill="url(#radar-glow-blue)" class="radar-ping" />
+                  <circle r="6" fill="#4296f5" class="pin-dot" />
+                </g>
+                <g class="map-pin pin--blue" data-loc="fortress" transform="translate(680, 110)">
+                  <circle r="22" fill="url(#radar-glow-blue)" class="radar-ping" />
+                  <circle r="6" fill="#4296f5" class="pin-dot" />
+                </g>
+                <g class="map-pin pin--blue" data-loc="farm" transform="translate(220, 310)">
+                  <circle r="22" fill="url(#radar-glow-blue)" class="radar-ping" />
+                  <circle r="6" fill="#4296f5" class="pin-dot" />
+                </g>
+                <g class="map-pin pin--blue" data-loc="hall" transform="translate(520, 150)">
+                  <circle r="22" fill="url(#radar-glow-blue)" class="radar-ping" />
+                  <circle r="6" fill="#4296f5" class="pin-dot" />
+                </g>
+              </svg>
+            </div>
+            <div class="v2-map-sidebar" id="metro-map-sidebar">
+              <h4>Metropolis Grid Active</h4>
+              <p class="sidebar-tip">Select a localized coordinate ping on the radar display grid to zoom and view intelligence reports.</p>
+              <div class="sidebar-details" id="metro-details-panel"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Movie Collection -->
+        <section class="v2-block movies-section">
+          <h3 class="v2-section-title">Cinematic Posters</h3>
+          <div class="v2-movies-grid">
+            
+            <div class="v2-movie-card" data-movie="sup78">
+              <div class="poster-3d-wrap">
+                <div class="poster-reflection"></div>
+                <div class="poster-backing movie-superman-78"></div>
+                <div class="poster-meta">
+                  <h4>Superman</h4>
+                  <p>1978 // Richard Donner</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="v2-movie-card" data-movie="mos13">
+              <div class="poster-3d-wrap">
+                <div class="poster-reflection"></div>
+                <div class="poster-backing movie-superman-mos"></div>
+                <div class="poster-meta">
+                  <h4>Man of Steel</h4>
+                  <p>2013 // Zack Snyder</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="v2-movie-card" data-movie="bvs16">
+              <div class="poster-3d-wrap">
+                <div class="poster-reflection"></div>
+                <div class="poster-backing movie-superman-bvs"></div>
+                <div class="poster-meta">
+                  <h4>Batman v Superman</h4>
+                  <p>2016 // Zack Snyder</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="v2-movie-card" data-movie="sjl21">
+              <div class="poster-3d-wrap">
+                <div class="poster-reflection"></div>
+                <div class="poster-backing movie-superman-jl"></div>
+                <div class="poster-meta">
+                  <h4>Zack Snyder's JL</h4>
+                  <p>2021 // Zack Snyder</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 6. Comic Library -->
+        <section class="v2-block comics-section">
+          <h3 class="v2-section-title">Comic Library</h3>
+          <div class="v2-comics-grid">
+            
+            <div class="v2-comic-card" data-comic="action1">
+              <div class="comic-cover cover-action-1">
+                <div class="comic-spine"></div>
+              </div>
+              <h4>Action Comics #1</h4>
+              <p>Jerry Siegel // 1938</p>
+              <button type="button" class="v2-btn-text" data-comic-open="action1">Open Synopsis</button>
+            </div>
+
+            <div class="v2-comic-card" data-comic="allstar">
+              <div class="comic-cover cover-allstar">
+                <div class="comic-spine"></div>
+              </div>
+              <h4>All-Star Superman</h4>
+              <p>Grant Morrison // 2005</p>
+              <button type="button" class="v2-btn-text" data-comic-open="allstar">Open Synopsis</button>
+            </div>
+
+            <div class="v2-comic-card" data-comic="kingdomcome">
+              <div class="comic-cover cover-kingdom-come">
+                <div class="comic-spine"></div>
+              </div>
+              <h4>Kingdom Come</h4>
+              <p>Mark Waid // 1996</p>
+              <button type="button" class="v2-btn-text" data-comic-open="kingdomcome">Open Synopsis</button>
+            </div>
+
+            <div class="v2-comic-card" data-comic="birthright">
+              <div class="comic-cover cover-birthright">
+                <div class="comic-spine"></div>
+              </div>
+              <h4>Birthright</h4>
+              <p>Mark Waid // 2003</p>
+              <button type="button" class="v2-btn-text" data-comic-open="birthright">Open Synopsis</button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 7. Character Stats -->
+        <section class="v2-block stats-section">
+          <h3 class="v2-section-title">Kryptonian Power Stats</h3>
+          <div class="v2-stats-flex" id="superman-stats-container">
+            
+            <div class="v2-stat-gauge" data-value="100">
+              <svg viewBox="0 0 100 100" class="gauge-svg">
+                <circle cx="50" cy="50" r="42" class="gauge-bg" />
+                <circle cx="50" cy="50" r="42" class="gauge-fill val--superman" stroke-dasharray="264" stroke-dashoffset="264" />
+              </svg>
+              <div class="gauge-label">
+                <span class="gauge-num">100%</span>
+                <p>Strength</p>
+              </div>
+            </div>
+
+            <div class="v2-stat-gauge" data-value="96">
+              <svg viewBox="0 0 100 100" class="gauge-svg">
+                <circle cx="50" cy="50" r="42" class="gauge-bg" />
+                <circle cx="50" cy="50" r="42" class="gauge-fill val--superman" stroke-dasharray="264" stroke-dashoffset="264" />
+              </svg>
+              <div class="gauge-label">
+                <span class="gauge-num">96%</span>
+                <p>Speed</p>
+              </div>
+            </div>
+
+            <div class="v2-stat-gauge" data-value="98">
+              <svg viewBox="0 0 100 100" class="gauge-svg">
+                <circle cx="50" cy="50" r="42" class="gauge-bg" />
+                <circle cx="50" cy="50" r="42" class="gauge-fill val--superman" stroke-dasharray="264" stroke-dashoffset="264" />
+              </svg>
+              <div class="gauge-label">
+                <span class="gauge-num">98%</span>
+                <p>Durability</p>
+              </div>
+            </div>
+
+            <div class="v2-stat-gauge" data-value="94">
+              <svg viewBox="0 0 100 100" class="gauge-svg">
+                <circle cx="50" cy="50" r="42" class="gauge-bg" />
+                <circle cx="50" cy="50" r="42" class="gauge-fill val--superman" stroke-dasharray="264" stroke-dashoffset="264" />
+              </svg>
+              <div class="gauge-label">
+                <span class="gauge-num">94%</span>
+                <p>Heat Vision</p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 8. Recommended Watch Order -->
+        <section class="v2-block watch-section">
+          <h3 class="v2-section-title">Watch &amp; Read Guide</h3>
+          <div class="v2-watch-grid">
+            
+            <div class="v2-watch-card">
+              <h4>Recommended Movie Order</h4>
+              <ul class="watch-list">
+                <li><span>1</span> Superman (1978)</li>
+                <li><span>2</span> Man of Steel (2013)</li>
+                <li><span>3</span> Batman v Superman (2016)</li>
+                <li><span>4</span> Zack Snyder's Justice League (2021)</li>
+              </ul>
+            </div>
+
+            <div class="v2-watch-card">
+              <h4>Essential Comic Reading</h4>
+              <ul class="watch-list">
+                <li><span>1</span> Action Comics #1</li>
+                <li><span>2</span> All-Star Superman</li>
+                <li><span>3</span> Kingdom Come</li>
+                <li><span>4</span> Superman: Birthright</li>
+              </ul>
+            </div>
+
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- FLASH DETAILS PAGE -->
+    <section class="hero-page hero-page--flash screen" id="flash">
+      <div class="skyline skyline--central"></div>
+      <div class="speed-force-background"></div>
+      <div class="lightning-sparks"></div>
+      
+      <div class="page-hero">
+        <p class="kicker">The Fastest Man Alive</p>
+        <h2>Flash</h2>
+        <p>Hope in motion. Master of the Speed Force. Protector of Central City.</p>
+        <div class="micro-lines">
+          <span>Speed Force.</span>
+          <span>Time Travel.</span>
+          <span>Central City.</span>
+        </div>
+      </div>
+      
+      <div class="section-deck" data-accordion="flash">
+        <button class="story-card is-open" type="button">
+          <span>Origin</span>
+          <strong>Lightning strikes. Chemicals spill. A hero is born.</strong>
+        </button>
+        <button class="story-card" type="button">
+          <span>Powers</span>
+          <strong>Super speed. Phasing. Lightning.</strong>
+        </button>
+        <button class="story-card" type="button">
+          <span>Allies</span>
+          <strong>Iris. Cisco. Caitlin. Joe.</strong>
+        </button>
+        <button class="story-card" type="button">
+          <span>Enemies</span>
+          <strong>Reverse Flash. Zoom. Savitar.</strong>
+        </button>
+        <button class="story-card" type="button">
+          <span>Comics</span>
+          <strong>Red streak on paper.</strong>
+        </button>
+      </div>
+
+      <div class="v2-content">
+        <!-- 1. Interactive Timeline -->
+        <section class="v2-block timeline-section">
+          <h3 class="v2-section-title">Timeline of the Lightning</h3>
+          <div class="v2-timeline-container">
+            <div class="v2-timeline-track" id="flash-timeline">
+              
+              <div class="v2-timeline-node" data-year="1940">
+                <div class="node-bullet"></div>
+                <div class="node-year">1940</div>
+                <div class="node-card">
+                  <h4>First Appearance</h4>
+                  <p class="node-type">Comic Premiere</p>
+                  <p class="node-desc">Jay Garrick debuts in Flash Comics #1. Created by Gardner Fox and Harry Lampert.</p>
+                  <span class="node-meta">Creators: Gardner Fox, Harry Lampert</span>
+                  <span class="node-meta">Publisher: DC Comics</span>
+                  <button type="button" class="v2-btn-accent" data-details="flash-comic-1940">Details</button>
+                </div>
+              </div>
+
+              <div class="v2-timeline-node" data-year="1956">
+                <div class="node-bullet"></div>
+                <div class="node-year">1956</div>
+                <div class="node-card">
+                  <h4>Barry Allen Debuts</h4>
+                  <p class="node-type">Comic Premiere</p>
+                  <p class="node-desc">Barry Allen debuts in Showcase #4, introducing the Silver Age of Comics.</p>
+                  <span class="node-meta">Creators: Robert Kanigher, Carmine Infantino</span>
+                  <span class="node-meta">Publisher: DC Comics</span>
+                  <button type="button" class="v2-btn-accent" data-details="flash-comic-1956">Details</button>
+                </div>
+              </div>
+
+              <div class="v2-timeline-node" data-year="1990">
+                <div class="node-bullet"></div>
+                <div class="node-year">1990</div>
+                <div class="node-card">
+                  <h4>Flash TV Series</h4>
+                  <p class="node-type">Television</p>
+                  <p class="node-desc">John Wesley Shipp stars as Barry Allen in the beloved CBS television series.</p>
+                  <span class="node-meta">Creators: Danny Bilson, Paul De Meo</span>
+                  <span class="node-meta">IMDb: 7.2 // 45 Min</span>
+                  <button type="button" class="v2-btn-accent" data-details="flash-tv-1990">Details</button>
+                </div>
+              </div>
+
+              <div class="v2-timeline-node" data-year="2014">
+                <div class="node-bullet"></div>
+                <div class="node-year">2014</div>
+                <div class="node-card">
+                  <h4>CW Flash Series</h4>
+                  <p class="node-type">Television</p>
+                  <p class="node-desc">Grant Gustin stars in the Arrowverse hit series, running for 9 premium seasons.</p>
+                  <span class="node-meta">Creators: Greg Berlanti, Andrew Kreisberg</span>
+                  <span class="node-meta">IMDb: 7.5 // 43 Min</span>
+                  <button type="button" class="v2-btn-accent" data-details="flash-tv-2014">Details</button>
+                </div>
+              </div>
+
+              <div class="v2-timeline-node" data-year="2017">
+                <div class="node-bullet"></div>
+                <div class="node-year">2017</div>
+                <div class="node-card">
+                  <h4>Justice League</h4>
+                  <p class="node-type">Feature Film</p>
+                  <p class="node-desc">Ezra Miller portrays Barry Allen in the first major cinematic assemble.</p>
+                  <span class="node-meta">Director: Zack Snyder</span>
+                  <span class="node-meta">IMDb: 6.1 // 120 Min</span>
+                  <button type="button" class="v2-btn-accent" data-details="flash-movie-2017">Details</button>
+                </div>
+              </div>
+
+              <div class="v2-timeline-node" data-year="2023">
+                <div class="node-bullet"></div>
+                <div class="node-year">2023</div>
+                <div class="node-card">
+                  <h4>The Flash Movie</h4>
+                  <p class="node-type">Feature Film</p>
+                  <p class="node-desc">Barry travels back in time to save his mother, causing a multiverse crisis.</p>
+                  <span class="node-meta">Director: Andy Muschietti</span>
+                  <span class="node-meta">IMDb: 6.7 // 144 Min</span>
+                  <button type="button" class="v2-btn-accent" data-details="flash-movie-2023">Details</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Suit Gallery -->
+        <section class="v2-block suits-section">
+          <h3 class="v2-section-title">The Speed Vault</h3>
+          <div class="v2-suits-grid">
+            
+            <div class="v2-suit-card" data-suit="classic-comic">
+              <div class="suit-spotlight"></div>
+              <div class="suit-glow-shield val--flash"></div>
+              <h4>Classic Comic Suit</h4>
+              <p>The bright scarlet bodysuit with yellow boots, ear wings, and lightning belt design.</p>
+              <button type="button" class="v2-btn-outline" data-suit-info="classic-comic">Examine</button>
+            </div>
+
+            <div class="v2-suit-card" data-suit="cw-flash">
+              <div class="suit-spotlight"></div>
+              <div class="suit-glow-shield val--flash"></div>
+              <h4>CW Flash Suit</h4>
+              <p>Constructed of dark red leather, evolving into a bright red spandex comic-faithful weave.</p>
+              <button type="button" class="v2-btn-outline" data-suit-info="cw-flash">Examine</button>
+            </div>
+
+            <div class="v2-suit-card" data-suit="jl-suit">
+              <div class="suit-spotlight"></div>
+              <div class="suit-glow-shield val--flash"></div>
+              <h4>Justice League Suit</h4>
+              <p>Hand-crafted aerodynamic suit made of space shuttle silica tiles wrapped in high-tensile wire.</p>
+              <button type="button" class="v2-btn-outline" data-suit-info="jl-suit">Examine</button>
+            </div>
+
+            <div class="v2-suit-card" data-suit="movie-suit">
+              <div class="suit-spotlight"></div>
+              <div class="suit-glow-shield val--flash"></div>
+              <h4>Movie Suit (2023)</h4>
+              <p>Sleek, futuristic suit with bio-luminescent piping that pulses with Speed Force energy.</p>
+              <button type="button" class="v2-btn-outline" data-suit-info="movie-suit">Examine</button>
+            </div>
+
+            <div class="v2-suit-card" data-suit="future-suit">
+              <div class="suit-spotlight"></div>
+              <div class="suit-glow-shield val--flash"></div>
+              <h4>Future Suit</h4>
+              <p>A reinforced, gold-accented heavy armor suit built to withstand chronological friction.</p>
+              <button type="button" class="v2-btn-outline" data-suit-info="future-suit">Examine</button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 3. Rogues Gallery -->
+        <section class="v2-block rogues-section">
+          <h3 class="v2-section-title">Central City Threats</h3>
+          <div class="v2-rogues-grid">
+            
+            <div class="v2-rogue-card" data-rogue="reverse-flash">
+              <div class="rogue-bg-tint bg--reverse-flash"></div>
+              <h4>Reverse Flash</h4>
+              <p class="rogue-title">The Negative Speedster</p>
+              <p class="rogue-bio">Eobard Thawne, a time-traveling genius obsessed with breaking Barry Allen's legacy.</p>
+              <div class="rogue-details">
+                <span><strong>Powers:</strong> Negative Speed Force, phasing</span>
+                <span><strong>Key Comic:</strong> The Return of Barry Allen</span>
+              </div>
+            </div>
+
+            <div class="v2-rogue-card" data-rogue="zoom">
+              <div class="rogue-bg-tint bg--zoom"></div>
+              <h4>Zoom</h4>
+              <p class="rogue-title">The Demon Speedster</p>
+              <p class="rogue-bio">Hunter Zolomon, a serial killer speedster from Earth-2 obsessed with making heroes suffer.</p>
+              <div class="rogue-details">
+                <span><strong>Powers:</strong> Temporal manipulation, speed</span>
+                <span><strong>Key Comic:</strong> Blitz</span>
+              </div>
+            </div>
+
+            <div class="v2-rogue-card" data-rogue="savitar">
+              <div class="rogue-bg-tint bg--savitar"></div>
+              <h4>Savitar</h4>
+              <p class="rogue-title">The God of Speed</p>
+              <p class="rogue-bio">An armor-plated speedster deity, representing a tragic future remnant of Barry Allen.</p>
+              <div class="rogue-details">
+                <span><strong>Powers:</strong> Telekinesis, speed force conduits</span>
+                <span><strong>Key Comic:</strong> Dead Heat</span>
+              </div>
+            </div>
+
+            <div class="v2-rogue-card" data-rogue="godspeed">
+              <div class="rogue-bg-tint bg--godspeed"></div>
+              <h4>Godspeed</h4>
+              <p class="rogue-title">The Vengeful Speedster</p>
+              <p class="rogue-bio">August Heart, Barry's former detective partner who gained speed during a storm.</p>
+              <div class="rogue-details">
+                <span><strong>Powers:</strong> Speed clones, speed extraction</span>
+                <span><strong>Key Comic:</strong> The Flash Rebirth (2016)</span>
+              </div>
+            </div>
+
+            <div class="v2-rogue-card" data-rogue="captain-cold">
+              <div class="rogue-bg-tint bg--captain-cold"></div>
+              <h4>Captain Cold</h4>
+              <p class="rogue-title">Leader of the Rogues</p>
+              <p class="rogue-bio">Leonard Snart, a brilliant thief wielding a cold gun capable of reaching absolute zero.</p>
+              <div class="rogue-details">
+                <span><strong>Powers:</strong> Cold fields, absolute zero tech</span>
+                <span><strong>Key Comic:</strong> Rogue War</span>
+              </div>
+            </div>
+
+            <div class="v2-rogue-card" data-rogue="mirror-master">
+              <div class="rogue-bg-tint bg--mirror-master"></div>
+              <h4>Mirror Master</h4>
+              <p class="rogue-title">The Reflection Rogue</p>
+              <p class="rogue-bio">Sam Scudder, who uses specialized mirrors to travel through dimensions and create illusions.</p>
+              <div class="rogue-details">
+                <span><strong>Powers:</strong> Mirror travel, reflections</span>
+                <span><strong>Key Comic:</strong> Rogue War</span>
+              </div>
+            </div>
+
+            <div class="v2-rogue-card" data-rogue="gorilla-grodd">
+              <div class="rogue-bg-tint bg--gorilla-grodd"></div>
+              <h4>Gorilla Grodd</h4>
+              <p class="rogue-title">The Telepathic Warlord</p>
+              <p class="rogue-bio">A highly intelligent gorilla from Gorilla City possessing vast mind control powers.</p>
+              <div class="rogue-details">
+                <span><strong>Powers:</strong> Telepathy, super strength</span>
+                <span><strong>Key Comic:</strong> Gorilla Warfare</span>
+              </div>
+            </div>
+
+            <div class="v2-rogue-card" data-rogue="weather-wizard">
+              <div class="rogue-bg-tint bg--weather-wizard"></div>
+              <h4>Weather Wizard</h4>
+              <p class="rogue-title">The Storm Rogue</p>
+              <p class="rogue-bio">Mark Mardon, who uses a weather wand to summon lightning, tornadoes, and blizzards.</p>
+              <div class="rogue-details">
+                <span><strong>Powers:</strong> Atmospheric control, weather wand</span>
+                <span><strong>Key Comic:</strong> Rogue War</span>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 4. Interactive Central City Map -->
+        <section class="v2-block map-section">
+          <h3 class="v2-section-title">Central City Map</h3>
+          <div class="v2-map-container" id="flash-map-wrap">
+            <div class="v2-map-canvas" id="flash-svg-canvas">
+              <svg viewBox="0 0 800 500" class="v2-map-svg" id="flash-svg-root">
+                <defs>
+                  <radialGradient id="radar-glow-red" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#f3b01c" stop-opacity="1" />
+                    <stop offset="100%" stop-color="#f3b01c" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                
+                <!-- Central City river and layout paths -->
+                <path d="M 50,150 Q 300,100 450,220 T 750,450" fill="none" stroke="rgba(243,176,28,0.12)" stroke-width="4" />
+                <path d="M 150,50 L 500,450" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2" />
+                <path d="M 50,300 L 750,300" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2" />
+                <circle cx="400" cy="250" r="170" fill="none" stroke="rgba(243,176,28,0.05)" stroke-width="1" />
+
+                <!-- Map Pins -->
+                <g class="map-pin pin--red" data-loc="star-labs" transform="translate(420, 220)">
+                  <circle r="22" fill="url(#radar-glow-red)" class="radar-ping" />
+                  <circle r="6" fill="#f3b01c" class="pin-dot" />
+                </g>
+                <g class="map-pin pin--red" data-loc="ccpd" transform="translate(310, 180)">
+                  <circle r="22" fill="url(#radar-glow-red)" class="radar-ping" />
+                  <circle r="6" fill="#f3b01c" class="pin-dot" />
+                </g>
+                <g class="map-pin pin--red" data-loc="museum" transform="translate(490, 160)">
+                  <circle r="22" fill="url(#radar-glow-red)" class="radar-ping" />
+                  <circle r="6" fill="#f3b01c" class="pin-dot" />
+                </g>
+                <g class="map-pin pin--red" data-loc="barry-lab" transform="translate(290, 130)">
+                  <circle r="22" fill="url(#radar-glow-red)" class="radar-ping" />
+                  <circle r="6" fill="#f3b01c" class="pin-dot" />
+                </g>
+                <g class="map-pin pin--red" data-loc="speed-portal" transform="translate(620, 310)">
+                  <circle r="22" fill="url(#radar-glow-red)" class="radar-ping" />
+                  <circle r="6" fill="#f3b01c" class="pin-dot" />
+                </g>
+                <g class="map-pin pin--red" data-loc="iron-heights" transform="translate(680, 120)">
+                  <circle r="22" fill="url(#radar-glow-red)" class="radar-ping" />
+                  <circle r="6" fill="#f3b01c" class="pin-dot" />
+                </g>
+                <g class="map-pin pin--red" data-loc="west-house" transform="translate(210, 340)">
+                  <circle r="22" fill="url(#radar-glow-red)" class="radar-ping" />
+                  <circle r="6" fill="#f3b01c" class="pin-dot" />
+                </g>
+              </svg>
+            </div>
+            <div class="v2-map-sidebar" id="flash-map-sidebar">
+              <h4>Central City Intel Active</h4>
+              <p class="sidebar-tip">Select a localized coordinate ping on the radar display grid to zoom and view intelligence reports.</p>
+              <div class="sidebar-details" id="flash-details-panel"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Movie Collection -->
+        <section class="v2-block movies-section">
+          <h3 class="v2-section-title">Cinematic Posters</h3>
+          <div class="v2-movies-grid">
+            
+            <div class="v2-movie-card" data-movie="flash23">
+              <div class="poster-3d-wrap">
+                <div class="poster-reflection"></div>
+                <div class="poster-backing movie-flash-2023"></div>
+                <div class="poster-meta">
+                  <h4>The Flash</h4>
+                  <p>2023 // Andy Muschietti</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="v2-movie-card" data-movie="flash-jl17">
+              <div class="poster-3d-wrap">
+                <div class="poster-reflection"></div>
+                <div class="poster-backing movie-flash-jl"></div>
+                <div class="poster-meta">
+                  <h4>Justice League</h4>
+                  <p>2017 // Zack Snyder</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 6. Comic Library -->
+        <section class="v2-block comics-section">
+          <h3 class="v2-section-title">Comic Library</h3>
+          <div class="v2-comics-grid">
+            
+            <div class="v2-comic-card" data-comic="flashpoint">
+              <div class="comic-cover cover-flashpoint">
+                <div class="comic-spine"></div>
+              </div>
+              <h4>Flashpoint</h4>
+              <p>Geoff Johns // 2011</p>
+              <button type="button" class="v2-btn-text" data-comic-open="flashpoint">Open Synopsis</button>
+            </div>
+
+            <div class="v2-comic-card" data-comic="returnallen">
+              <div class="comic-cover cover-returnallen">
+                <div class="comic-spine"></div>
+              </div>
+              <h4>Return of Barry Allen</h4>
+              <p>Mark Waid // 1993</p>
+              <button type="button" class="v2-btn-text" data-comic-open="returnallen">Open Synopsis</button>
+            </div>
+
+            <div class="v2-comic-card" data-comic="rebirth">
+              <div class="comic-cover cover-rebirth">
+                <div class="comic-spine"></div>
+              </div>
+              <h4>Rebirth</h4>
+              <p>Geoff Johns // 2009</p>
+              <button type="button" class="v2-btn-text" data-comic-open="rebirth">Open Synopsis</button>
+            </div>
+
+            <div class="v2-comic-card" data-comic="bornrun">
+              <div class="comic-cover cover-bornrun">
+                <div class="comic-spine"></div>
+              </div>
+              <h4>Born to Run</h4>
+              <p>Mark Waid // 1992</p>
+              <button type="button" class="v2-btn-text" data-comic-open="bornrun">Open Synopsis</button>
+            </div>
+
+            <div class="v2-comic-card" data-comic="blitz">
+              <div class="comic-cover cover-blitz">
+                <div class="comic-spine"></div>
+              </div>
+              <h4>Blitz</h4>
+              <p>Geoff Johns // 2003</p>
+              <button type="button" class="v2-btn-text" data-comic-open="blitz">Open Synopsis</button>
+            </div>
+
+            <div class="v2-comic-card" data-comic="roguewar">
+              <div class="comic-cover cover-roguewar">
+                <div class="comic-spine"></div>
+              </div>
+              <h4>Rogue War</h4>
+              <p>Geoff Johns // 2005</p>
+              <button type="button" class="v2-btn-text" data-comic-open="roguewar">Open Synopsis</button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 7. Character Stats -->
+        <section class="v2-block stats-section">
+          <h3 class="v2-section-title">Speed Force Stats</h3>
+          <div class="v2-stats-flex" id="flash-stats-container">
+            
+            <div class="v2-stat-gauge" data-value="100">
+              <svg viewBox="0 0 100 100" class="gauge-svg">
+                <circle cx="50" cy="50" r="42" class="gauge-bg" />
+                <circle cx="50" cy="50" r="42" class="gauge-fill val--flash" stroke-dasharray="264" stroke-dashoffset="264" />
+              </svg>
+              <div class="gauge-label">
+                <span class="gauge-num">100%</span>
+                <p>Speed</p>
+              </div>
+            </div>
+
+            <div class="v2-stat-gauge" data-value="85">
+              <svg viewBox="0 0 100 100" class="gauge-svg">
+                <circle cx="50" cy="50" r="42" class="gauge-bg" />
+                <circle cx="50" cy="50" r="42" class="gauge-fill val--flash" stroke-dasharray="264" stroke-dashoffset="264" />
+              </svg>
+              <div class="gauge-label">
+                <span class="gauge-num">85%</span>
+                <p>Strength</p>
+              </div>
+            </div>
+
+            <div class="v2-stat-gauge" data-value="96">
+              <svg viewBox="0 0 100 100" class="gauge-svg">
+                <circle cx="50" cy="50" r="42" class="gauge-bg" />
+                <circle cx="50" cy="50" r="42" class="gauge-fill val--flash" stroke-dasharray="264" stroke-dashoffset="264" />
+              </svg>
+              <div class="gauge-label">
+                <span class="gauge-num">96%</span>
+                <p>Intelligence</p>
+              </div>
+            </div>
+
+            <div class="v2-stat-gauge" data-value="92">
+              <svg viewBox="0 0 100 100" class="gauge-svg">
+                <circle cx="50" cy="50" r="42" class="gauge-bg" />
+                <circle cx="50" cy="50" r="42" class="gauge-fill val--flash" stroke-dasharray="264" stroke-dashoffset="264" />
+              </svg>
+              <div class="gauge-label">
+                <span class="gauge-num">92%</span>
+                <p>Combat</p>
+              </div>
+            </div>
+
+            <div class="v2-stat-gauge" data-value="98">
+              <svg viewBox="0 0 100 100" class="gauge-svg">
+                <circle cx="50" cy="50" r="42" class="gauge-bg" />
+                <circle cx="50" cy="50" r="42" class="gauge-fill val--flash" stroke-dasharray="264" stroke-dashoffset="264" />
+              </svg>
+              <div class="gauge-label">
+                <span class="gauge-num">98%</span>
+                <p>Stamina</p>
+              </div>
+            </div>
+
+            <div class="v2-stat-gauge" data-value="90">
+              <svg viewBox="0 0 100 100" class="gauge-svg">
+                <circle cx="50" cy="50" r="42" class="gauge-bg" />
+                <circle cx="50" cy="50" r="42" class="gauge-fill val--flash" stroke-dasharray="264" stroke-dashoffset="264" />
+              </svg>
+              <div class="gauge-label">
+                <span class="gauge-num">90%</span>
+                <p>Leadership</p>
+              </div>
+            </div>
+
+            <div class="v2-stat-gauge" data-value="100">
+              <svg viewBox="0 0 100 100" class="gauge-svg">
+                <circle cx="50" cy="50" r="42" class="gauge-bg" />
+                <circle cx="50" cy="50" r="42" class="gauge-fill val--flash" stroke-dasharray="264" stroke-dashoffset="264" />
+              </svg>
+              <div class="gauge-label">
+                <span class="gauge-num">100%</span>
+                <p>Mastery</p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 7.5. Speed Force Powers -->
+        <section class="v2-block powers-section">
+          <h3 class="v2-section-title">Speed Force Powers</h3>
+          <div class="v2-suits-grid">
+            
+            <div class="v2-suit-card" data-power="super-speed">
+              <div class="suit-spotlight"></div>
+              <div class="suit-glow-shield val--flash"></div>
+              <h4>Super Speed</h4>
+              <p>Move, run, and react at velocities far exceeding Mach speeds, approaching speed of light.</p>
+            </div>
+
+            <div class="v2-suit-card" data-power="time-travel">
+              <div class="suit-spotlight"></div>
+              <div class="suit-glow-shield val--flash"></div>
+              <h4>Time Travel</h4>
+              <p>Vibrate through chronological barriers to travel back and forth in temporal dimensions.</p>
+            </div>
+
+            <div class="v2-suit-card" data-power="phasing">
+              <div class="suit-spotlight"></div>
+              <div class="suit-glow-shield val--flash"></div>
+              <h4>Phasing</h4>
+              <p>Match natural frequencies of matter to slide atomic particles harmlessly through solid walls.</p>
+            </div>
+
+            <div class="v2-suit-card" data-power="lightning-gen">
+              <div class="suit-spotlight"></div>
+              <div class="suit-glow-shield val--flash"></div>
+              <h4>Lightning Generation</h4>
+              <p>Generate highly volatile Speed Force electrical bolts to throw or redirect as energy arcs.</p>
+            </div>
+
+            <div class="v2-suit-card" data-power="mass-punch">
+              <div class="suit-spotlight"></div>
+              <div class="suit-glow-shield val--flash"></div>
+              <h4>Infinite Mass Punch</h4>
+              <p>Deliver a punch moving near light speed, carrying relativistic mass equal to a meteor strike.</p>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 8. Recommended Watch Order -->
+        <section class="v2-block watch-section">
+          <h3 class="v2-section-title">Watch &amp; Read Guide</h3>
+          <div class="v2-watch-grid">
+            
+            <div class="v2-watch-card">
+              <h4>Recommended Movie Order</h4>
+              <ul class="watch-list">
+                <li><span>1</span> The Flash TV Series (1990)</li>
+                <li><span>2</span> CW The Flash (2014)</li>
+                <li><span>3</span> Justice League (2017)</li>
+                <li><span>4</span> The Flash Movie (2023)</li>
+              </ul>
+            </div>
+
+            <div class="v2-watch-card">
+              <h4>Essential Comic Reading</h4>
+              <ul class="watch-list">
+                <li><span>1</span> Born to Run</li>
+                <li><span>2</span> The Return of Barry Allen</li>
+                <li><span>3</span> Flashpoint</li>
+                <li><span>4</span> Rebirth</li>
+              </ul>
+            </div>
+
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- TACTICAL HERO COMPARISON PAGE -->
+    <section class="compare screen" id="compare" aria-label="Compare Heroes">
+      <canvas id="compare-particles-canvas" aria-hidden="true"></canvas>
+      <div class="compare__ambient"></div>
+      <div class="compare__board">
+
+        <!-- HEADER -->
+        <div class="compare__head reveal-on-scroll">
+          <h2 class="compare__title">Justice League<br>Command Center</h2>
+          <div class="compare__divider"></div>
+          <p class="compare__subtitle">Classified Tactical Analysis // Access Level: Omega</p>
+        </div>
+
+        <!-- HERO SELECTION CARDS -->
+        <div class="hero-select-row reveal-on-scroll">
+          <div class="hero-select-card is-active" data-hero="batman">
+            <div class="hero-select__portrait hero-select__portrait--batman"></div>
+            <div class="hero-select__name">Batman</div>
+            <div class="hero-select__title">The Dark Knight</div>
+            <div class="hero-select__energy hero-select__energy--batman"></div>
+          </div>
+          <div class="hero-select-card is-active" data-hero="superman">
+            <div class="hero-select__portrait hero-select__portrait--superman"></div>
+            <div class="hero-select__name">Superman</div>
+            <div class="hero-select__title">The Man of Steel</div>
+            <div class="hero-select__energy hero-select__energy--superman"></div>
+          </div>
+          <div class="hero-select-card is-active" data-hero="flash">
+            <div class="hero-select__portrait hero-select__portrait--flash"></div>
+            <div class="hero-select__name">Flash</div>
+            <div class="hero-select__title">The Fastest Man Alive</div>
+            <div class="hero-select__energy hero-select__energy--flash"></div>
+          </div>
+        </div>
+
+        <!-- STAT COMPARISON MODULES -->
+        <div class="compare__modules reveal-on-scroll stagger-children">
+
+          <div class="stat-module" data-stat="strength">
+            <div class="stat-module__icon">&#9889;</div>
+            <div class="stat-module__title">Strength</div>
+            <div class="stat-module__bars">
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--batman" data-value="82"></div><span class="energy-bar__label">BATMAN</span><span class="energy-bar__value" data-target="82">0</span></div>
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--superman" data-value="100"></div><span class="energy-bar__label">SUPERMAN</span><span class="energy-bar__value" data-target="100">0</span></div>
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--flash" data-value="62"></div><span class="energy-bar__label">FLASH</span><span class="energy-bar__value" data-target="62">0</span></div>
+            </div>
+          </div>
+
+          <div class="stat-module" data-stat="intelligence">
+            <div class="stat-module__icon">&#129504;</div>
+            <div class="stat-module__title">Intelligence</div>
+            <div class="stat-module__bars">
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--batman" data-value="99"></div><span class="energy-bar__label">BATMAN</span><span class="energy-bar__value" data-target="99">0</span></div>
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--superman" data-value="88"></div><span class="energy-bar__label">SUPERMAN</span><span class="energy-bar__value" data-target="88">0</span></div>
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--flash" data-value="72"></div><span class="energy-bar__label">FLASH</span><span class="energy-bar__value" data-target="72">0</span></div>
+            </div>
+          </div>
+
+          <div class="stat-module" data-stat="combat">
+            <div class="stat-module__icon">&#9876;</div>
+            <div class="stat-module__title">Combat</div>
+            <div class="stat-module__bars">
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--batman" data-value="98"></div><span class="energy-bar__label">BATMAN</span><span class="energy-bar__value" data-target="98">0</span></div>
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--superman" data-value="85"></div><span class="energy-bar__label">SUPERMAN</span><span class="energy-bar__value" data-target="85">0</span></div>
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--flash" data-value="74"></div><span class="energy-bar__label">FLASH</span><span class="energy-bar__value" data-target="74">0</span></div>
+            </div>
+          </div>
+
+          <div class="stat-module" data-stat="durability">
+            <div class="stat-module__icon">&#128737;</div>
+            <div class="stat-module__title">Durability</div>
+            <div class="stat-module__bars">
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--batman" data-value="78"></div><span class="energy-bar__label">BATMAN</span><span class="energy-bar__value" data-target="78">0</span></div>
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--superman" data-value="100"></div><span class="energy-bar__label">SUPERMAN</span><span class="energy-bar__value" data-target="100">0</span></div>
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--flash" data-value="65"></div><span class="energy-bar__label">FLASH</span><span class="energy-bar__value" data-target="65">0</span></div>
+            </div>
+          </div>
+
+          <div class="stat-module" data-stat="speed">
+            <div class="stat-module__icon">&#9889;</div>
+            <div class="stat-module__title">Speed</div>
+            <div class="stat-module__bars">
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--batman" data-value="75"></div><span class="energy-bar__label">BATMAN</span><span class="energy-bar__value" data-target="75">0</span></div>
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--superman" data-value="95"></div><span class="energy-bar__label">SUPERMAN</span><span class="energy-bar__value" data-target="95">0</span></div>
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--flash" data-value="100"></div><span class="energy-bar__label">FLASH</span><span class="energy-bar__value" data-target="100">0</span></div>
+            </div>
+          </div>
+
+          <div class="stat-module" data-stat="leadership">
+            <div class="stat-module__icon">&#127942;</div>
+            <div class="stat-module__title">Leadership</div>
+            <div class="stat-module__bars">
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--batman" data-value="94"></div><span class="energy-bar__label">BATMAN</span><span class="energy-bar__value" data-target="94">0</span></div>
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--superman" data-value="96"></div><span class="energy-bar__label">SUPERMAN</span><span class="energy-bar__value" data-target="96">0</span></div>
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--flash" data-value="68"></div><span class="energy-bar__label">FLASH</span><span class="energy-bar__value" data-target="68">0</span></div>
+            </div>
+          </div>
+
+          <div class="stat-module" data-stat="tactical">
+            <div class="stat-module__icon">&#127919;</div>
+            <div class="stat-module__title">Tactical Thinking</div>
+            <div class="stat-module__bars">
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--batman" data-value="100"></div><span class="energy-bar__label">BATMAN</span><span class="energy-bar__value" data-target="100">0</span></div>
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--superman" data-value="78"></div><span class="energy-bar__label">SUPERMAN</span><span class="energy-bar__value" data-target="78">0</span></div>
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--flash" data-value="55"></div><span class="energy-bar__label">FLASH</span><span class="energy-bar__value" data-target="55">0</span></div>
+            </div>
+          </div>
+
+          <div class="stat-module" data-stat="technology">
+            <div class="stat-module__icon">&#128187;</div>
+            <div class="stat-module__title">Technology</div>
+            <div class="stat-module__bars">
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--batman" data-value="98"></div><span class="energy-bar__label">BATMAN</span><span class="energy-bar__value" data-target="98">0</span></div>
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--superman" data-value="65"></div><span class="energy-bar__label">SUPERMAN</span><span class="energy-bar__value" data-target="65">0</span></div>
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--flash" data-value="72"></div><span class="energy-bar__label">FLASH</span><span class="energy-bar__value" data-target="72">0</span></div>
+            </div>
+          </div>
+
+          <div class="stat-module" data-stat="power">
+            <div class="stat-module__icon">&#128165;</div>
+            <div class="stat-module__title">Power</div>
+            <div class="stat-module__bars">
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--batman" data-value="72"></div><span class="energy-bar__label">BATMAN</span><span class="energy-bar__value" data-target="72">0</span></div>
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--superman" data-value="100"></div><span class="energy-bar__label">SUPERMAN</span><span class="energy-bar__value" data-target="100">0</span></div>
+              <div class="energy-bar"><div class="energy-bar__fill energy-bar__fill--flash" data-value="92"></div><span class="energy-bar__label">FLASH</span><span class="energy-bar__value" data-target="92">0</span></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RADAR CHART -->
+        <div class="radar-section reveal-on-scroll">
+          <h3 class="compare__title" style="font-size:clamp(24px,3.5vw,48px)">Tactical Radar</h3>
+          <div class="compare__divider"></div>
+          <p class="compare__subtitle">Multi-Axis Performance Analysis</p>
+          <div class="radar-canvas-wrap">
+            <canvas id="radar-canvas"></canvas>
+          </div>
+          <div class="radar-toggles">
+            <button class="radar-toggle radar-toggle--batman is-active" data-hero="batman" type="button">Batman</button>
+            <button class="radar-toggle radar-toggle--superman is-active" data-hero="superman" type="button">Superman</button>
+            <button class="radar-toggle radar-toggle--flash is-active" data-hero="flash" type="button">Flash</button>
+          </div>
+        </div>
+
+        <!-- BATTLE SIMULATOR -->
+        <div class="battle-section reveal-on-scroll">
+          <h3 class="compare__title" style="font-size:clamp(24px,3.5vw,48px)">Battle Simulator</h3>
+          <div class="compare__divider"></div>
+          <p class="compare__subtitle">Predictive Combat Analysis Engine</p>
+
+          <div class="battle-selector">
+            <button class="battle-match is-active" data-match="batman-superman" type="button">Batman vs Superman</button>
+            <button class="battle-match" data-match="superman-flash" type="button">Superman vs Flash</button>
+            <button class="battle-match" data-match="batman-flash" type="button">Batman vs Flash</button>
+          </div>
+
+          <div class="battle-card">
+            <div class="battle-card__heroes">
+              <div class="battle-hero">
+                <div class="battle-hero__portrait battle-hero__portrait--a"></div>
+                <div class="battle-hero__name" id="battle-hero-a">Batman</div>
+              </div>
+              <div class="battle-card__vs">VS</div>
+              <div class="battle-hero">
+                <div class="battle-hero__portrait battle-hero__portrait--b"></div>
+                <div class="battle-hero__name" id="battle-hero-b">Superman</div>
+              </div>
+            </div>
+
+            <div class="battle-outcome">
+              <div class="battle-wheel-wrap">
+                <canvas id="battle-wheel" width="200" height="200"></canvas>
+              </div>
+              <div class="battle-probability">
+                <span class="battle-probability__number count-up" data-target="35" id="battle-prob">0</span><span>%</span>
+              </div>
+              <p class="battle-probability__label" id="battle-winner-label">Batman win probability (with preparation)</p>
+            </div>
+
+            <p class="battle-reason" id="battle-reason">Batman can win with extensive preparation â€” Kryptonite, lead-lined suit, and tactical genius. However, in a random encounter, Superman's raw power dominates.</p>
+
+            <div class="battle-breakdown" id="battle-breakdown">
+              <div class="battle-advantage battle-advantage--a">
+                <h5 id="battle-adv-a-title">Batman Advantages</h5>
+                <ul id="battle-adv-a-list">
+                  <li>Kryptonite weapons</li>
+                  <li>Tactical genius</li>
+                  <li>Preparation time</li>
+                  <li>Unpredictability</li>
+                </ul>
+              </div>
+              <div class="battle-advantage battle-advantage--b">
+                <h5 id="battle-adv-b-title">Superman Advantages</h5>
+                <ul id="battle-adv-b-list">
+                  <li>Invulnerability</li>
+                  <li>Super speed</li>
+                  <li>Heat vision</li>
+                  <li>Flight</li>
+                  <li>Raw power</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HERO INFO CARDS -->
+        <div class="hero-info-section reveal-on-scroll stagger-children">
+          <h3 class="compare__title" style="font-size:clamp(24px,3.5vw,48px)">Classified Dossiers</h3>
+          <div class="compare__divider"></div>
+          <p class="compare__subtitle">Personnel Files // Eyes Only</p>
+
+          <div class="hero-info-grid">
+            <div class="hero-info-card">
+              <div class="hero-info-card__header" style="border-color:rgba(245,201,90,0.3)">
+                <div class="hero-select__portrait hero-select__portrait--batman" style="width:48px;height:48px"></div>
+                <div>
+                  <div class="hero-select__name" style="font-size:16px;text-align:left">Batman</div>
+                  <div class="hero-select__title" style="text-align:left">The Dark Knight</div>
+                </div>
+              </div>
+              <div class="hero-info-card__body">
+                <div class="hero-info-card__item"><span class="hero-info-card__label">Weakness</span><span class="hero-info-card__value">No superpowers â€” relies entirely on human limits, willpower, and preparation.</span></div>
+                <div class="hero-info-card__item"><span class="hero-info-card__label">Greatest Feat</span><span class="hero-info-card__value">Defeated Darkseid with a single bullet â€” the Radion Bullet in Final Crisis.</span></div>
+                <div class="hero-info-card__item"><span class="hero-info-card__label">Famous Villains</span><span class="hero-info-card__value">Joker, Bane, Ra's al Ghul, Riddler, Scarecrow, Deathstroke</span></div>
+                <div class="hero-info-card__item"><span class="hero-info-card__label">Team Affiliations</span><span class="hero-info-card__value">Justice League, Batman Family, The Outsiders, Justice League Dark</span></div>
+                <div class="hero-info-card__item"><span class="hero-info-card__label">Signature Weapons</span><span class="hero-info-card__value">Batarangs, Grapnel Gun, Batsuit, Batmobile, Utility Belt</span></div>
+              </div>
+            </div>
+
+            <div class="hero-info-card">
+              <div class="hero-info-card__header" style="border-color:rgba(66,150,245,0.3)">
+                <div class="hero-select__portrait hero-select__portrait--superman" style="width:48px;height:48px"></div>
+                <div>
+                  <div class="hero-select__name" style="font-size:16px;text-align:left">Superman</div>
+                  <div class="hero-select__title" style="text-align:left">The Man of Steel</div>
+                </div>
+              </div>
+              <div class="hero-info-card__body">
+                <div class="hero-info-card__item"><span class="hero-info-card__label">Weakness</span><span class="hero-info-card__value">Kryptonite radiation, Red Sun energy, Magic-based attacks.</span></div>
+                <div class="hero-info-card__item"><span class="hero-info-card__label">Greatest Feat</span><span class="hero-info-card__value">Lifted a book of infinite pages â€” the Book of Infinite Pages weighing eternity.</span></div>
+                <div class="hero-info-card__item"><span class="hero-info-card__label">Famous Villains</span><span class="hero-info-card__value">Lex Luthor, General Zod, Brainiac, Darkseid, Doomsday, Parasite</span></div>
+                <div class="hero-info-card__item"><span class="hero-info-card__label">Team Affiliations</span><span class="hero-info-card__value">Justice League, Legion of Super-Heroes, Superman Family</span></div>
+                <div class="hero-info-card__item"><span class="hero-info-card__label">Signature Weapons</span><span class="hero-info-card__value">Heat Vision, Freeze Breath, Fortress of Solitude, Kryptonian Suit</span></div>
+              </div>
+            </div>
+
+            <div class="hero-info-card">
+              <div class="hero-info-card__header" style="border-color:rgba(220,20,60,0.3)">
+                <div class="hero-select__portrait hero-select__portrait--flash" style="width:48px;height:48px"></div>
+                <div>
+                  <div class="hero-select__name" style="font-size:16px;text-align:left">Flash</div>
+                  <div class="hero-select__title" style="text-align:left">The Fastest Man Alive</div>
+                </div>
+              </div>
+              <div class="hero-info-card__body">
+                <div class="hero-info-card__item"><span class="hero-info-card__label">Weakness</span><span class="hero-info-card__value">Vulnerable when stationary. Cold-based attacks slow molecular vibration.</span></div>
+                <div class="hero-info-card__item"><span class="hero-info-card__label">Greatest Feat</span><span class="hero-info-card__value">Outran Death itself and the Black Flash through the Speed Force.</span></div>
+                <div class="hero-info-card__item"><span class="hero-info-card__label">Famous Villains</span><span class="hero-info-card__value">Reverse-Flash, Captain Cold, Gorilla Grodd, Mirror Master, Zoom</span></div>
+                <div class="hero-info-card__item"><span class="hero-info-card__label">Team Affiliations</span><span class="hero-info-card__value">Justice League, Flash Family, Teen Titans</span></div>
+                <div class="hero-info-card__item"><span class="hero-info-card__label">Signature Weapons</span><span class="hero-info-card__value">Speed Force, Flash Ring Suit, Cosmic Treadmill, Lightning Generation</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- MULTI-PURPOSE TECH DETAIL MODAL -->
+  <div class="v2-modal" id="v2-detail-modal" aria-hidden="true">
+    <div class="v2-modal-backdrop"></div>
+    <div class="v2-modal-container">
+      <button class="v2-modal-close" type="button" aria-label="Close modal">&times;</button>
+      <div class="v2-modal-body" id="v2-modal-body">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING SPEAKER CONTROLLER -->
+  <button class="v2-audio-toggle" id="audio-toggle" type="button" aria-label="Toggle Audio">
+    <span class="v2-audio-icon speaker-muted" id="audio-icon-indicator"></span>
+  </button>
+
+  <!-- BATCOMPUTER EASTER EGG CONSOLE OVERLAY -->
+  <div class="v2-hud v2-hud--batcomputer" id="batcomputer-hud" aria-hidden="true">
+    <div class="v2-hud-header">
+      <span>BATCOMPUTER ACTIVE // COGNITIVE MAIN SYSTEM</span>
+      <button class="v2-hud-close" id="close-batcomputer" type="button">EXIT MODE [ESC]</button>
+    </div>
+    <div class="v2-hud-terminal" id="batcomputer-log">
+      <!-- Injected log lines -->
+    </div>
+  </div>
+
+  <!-- KRYPTONIAN ARCHIVE CONSOLE OVERLAY -->
+  <div class="v2-hud v2-hud--kryptonian" id="kryptonian-hud" aria-hidden="true">
+    <div class="v2-hud-header">
+      <span>KRYPTONIAN ARCHIVE // COGNITIVE INTEL MATRIX</span>
+      <button class="v2-hud-close" id="close-kryptonian" type="button">EXIT MATRIX [ESC]</button>
+    </div>
+    <div class="v2-hud-terminal" id="kryptonian-log">
+      <!-- Injected log lines -->
+    </div>
+  </div>
+
+  <!-- SPEED FORCE COGNITIVE HUDS CONSOLE OVERLAY -->
+  <div class="v2-hud v2-hud--speedforce" id="speedforce-hud" aria-hidden="true">
+    <div class="v2-hud-header">
+      <span>SPEED FORCE ACTIVE // CHRONOLOGICAL MATRIX CONTROL</span>
+      <button class="v2-hud-close" id="close-speedforce" type="button">EXIT SPEED MATRIX [ESC]</button>
+    </div>
+    <div class="v2-hud-terminal" id="speedforce-log">
+      <!-- Injected log lines -->
+    </div>
+  </div>
+
+  <script src="animation-engine.js"></script>
+  <script src="scene-manager.js"></script>
+  <script src="particle-system.js"></script>
+  <script src="lighting.js"></script>
+  <script src="speed-force.js"></script>
+  <script src="page-transition.js"></script>
+  <script src="hero-animations.js"></script>
+  <script src="script.js"></script>
+  <script src="v2-logic.js"></script>
+  <script src="compare-heroes.js"></script>
+</body>
+</html>
